@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchemaProof — Catch breaking OpenAPI changes</title>
+<meta name="description" content="Compare OpenAPI contracts, catch breaking changes, and trace changed fields to Dart, TypeScript and JavaScript client code.">
+<link rel="canonical" href="https://qidarsarhan.github.io/schemaproof/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/schemaproof/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/schemaproof/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/schemaproof/ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SchemaProof">
+<meta property="og:title" content="SchemaProof — Catch breaking OpenAPI changes">
+<meta property="og:description" content="Compare OpenAPI contracts, catch breaking changes, and trace changed fields to Dart, TypeScript and JavaScript client code.">
+<meta property="og:url" content="https://qidarsarhan.github.io/schemaproof/">
+<meta property="og:image" content="https://qidarsarhan.github.io/schemaproof/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20color%3D%22%23b8f23c%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%3Ctitle%20id%3D%22title%22%3ESchemaProof%3C%2Ftitle%3E%3Cpath%20d%3D%22M24%2013h-5l-6%206v15l-8%208%208%208v15l6%206h5m28-58h5l6%206v15l8%208-8%208v15l-6%206h-5M25%2043l9%209%2017-20%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SchemaProof","description":"Compare OpenAPI contracts, catch breaking changes, and trace changed fields to Dart, TypeScript and JavaScript client code.","programmingLanguage":"Python","inLanguage":"en","url":"https://qidarsarhan.github.io/schemaproof/"}</script>
+<style>
+:root{--canvas:#080a07;--panel:#171c15;--text:#f0f4ed;--muted:#b4bfb0;--link:#e6ffb0;--lime:#b8f23c;--line:#3d4938;--terminal:#10140f;--removedBg:#271616;--removed:#ff9ba4;--addedBg:#1b280f;--verify:#2bd576;--error:#ff5d6c;--mono:ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;--arabic:"Segoe UI", Tahoma, system-ui, sans-serif;--panelRadius:8px;--control:4px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--canvas);font:1rem/1.65 var(--mono);text-align:start}
+[lang=ar] body{font-family:var(--arabic)} pre,code,bdi,.status{font-family:var(--mono)}
+a{color:var(--link);text-underline-offset:.22em} a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}.button:focus-visible{box-shadow:0 0 0 4px var(--canvas)}
+.wrap{width:min(1120px,calc(100% - 2 * clamp(14px,4vw,48px)));margin-inline:auto}
+header{border-block-end:1px solid var(--line);background:var(--canvas)}
+nav,footer,.navlinks,.actions,.diff-caption{display:flex;align-items:center;flex-wrap:wrap}
+nav,footer,.diff-caption{justify-content:space-between;gap:12px 22px;padding-block:14px}
+.navlinks,.actions{gap:10px 20px}.navlinks a,footer{font-size:.85rem}.navlinks a{color:var(--muted);display:inline-flex;align-items:center;min-block-size:24px;padding-block:2px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:700}.brand svg{color:var(--lime)}
+.skip{position:absolute;inset-block-start:8px;inset-inline-start:10px;background:var(--canvas);padding:8px;z-index:2}.skip:not(:focus){clip-path:inset(50%)}
+.hero{isolation:isolate;position:relative;padding-block:clamp(42px,7vw,92px) 32px}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),linear-gradient(90deg,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px));mask-image:linear-gradient(#0009,transparent 77%);pointer-events:none}
+.hero-copy{padding-inline:clamp(0px,2.5vw,28px)}
+h1,h2,h3,p{margin-block-start:0}h1{font-size:clamp(2rem,6.3vw,5.1rem);line-height:1.05;letter-spacing:-.075em;margin-block:0 20px}h1 strong{display:block;color:var(--lime)}
+[lang=ar] h1,[lang=ar] h2:not(.finding-title, .diff-side h2){letter-spacing:normal;line-height:1.23}
+h2{font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.35;margin:0}h3{font-size:1rem;margin-block-end:4px}
+.lead{max-inline-size:67ch;color:var(--muted)}.eyebrow{color:var(--link);font-size:.83rem;margin-block-end:10px}
+.actions{margin-block:22px 36px}.button{background:var(--lime);color:var(--canvas);border-radius:var(--control);padding:8px 14px;font-weight:700;text-decoration:none}.button:hover{color:var(--canvas);background:var(--link)}
+.console{margin:0;border:1px solid var(--line);border-radius:var(--panelRadius);background:var(--canvas)}
+.diff-caption{padding:12px 16px;background:var(--panel);border-radius:var(--panelRadius) var(--panelRadius) 0 0}.diff-caption bdi{font-size:.78rem;color:var(--muted)}
+.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
+.diff-side+ .diff-side{border-inline-start:1px solid var(--line)}
+.diff-side h2,.finding-title{line-height:inherit;padding:9px 14px;margin:0;color:var(--muted);background:var(--panel);font-weight:500;font-size:.85rem;overflow-wrap:anywhere}
+.diff pre,.output,.transcript,.hit,.command{margin:0;font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
+.diff pre{padding:12px 14px}.diff .removed{background:var(--removedBg);color:var(--removed)}.diff .added{background:var(--addedBg);color:var(--lime)}
+.finding-title{border-block-end:1px solid var(--line);color:var(--text)}.hit,.output,.transcript{padding:14px 16px}.hit{border-inline-start:3px solid var(--error);background:var(--terminal)}.hit b{color:var(--removed)}
+.transcript{color:var(--muted)}.summary{display:block;padding-block-start:10px;color:var(--link)}
+details{border-block-start:1px solid var(--line)}summary{cursor:pointer;color:var(--link);padding:12px 16px}
+.metrics{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:12px 16px;border-block-start:1px solid var(--line);color:var(--muted);font-size:.82rem}.metrics div{display:flex;flex-direction:row-reverse;gap:8px}.metrics dd{margin:0;color:var(--text);font-weight:700}
+.review{position:relative;padding-inline-start:clamp(12px,3vw,30px);border-inline-start:1px solid var(--line);margin-block:10px 54px;display:grid;gap:16px}
+section{position:relative;min-inline-size:0;border:1px solid var(--line);border-radius:var(--panelRadius);background:var(--canvas);scroll-margin-block:12px}
+section::before{content:"";position:absolute;inset-inline-start:calc(-1 * clamp(12px,3vw,30px) - 1px);inset-block-start:23px;inline-size:clamp(12px,3vw,30px);border-block-start:1px solid var(--line)}
+section h2{padding:10px 16px;background:var(--panel);border-block-end:1px solid var(--line);border-radius:var(--panelRadius) var(--panelRadius) 0 0}
+.section-body{padding:16px}.section-body>:last-child{margin-block-end:0}
+.tiles{margin:0;padding:0;list-style:none}.tile{padding:12px 0}.tile:first-child{padding-block-start:0}.tile:last-child{padding-block-end:0}.tile+.tile{border-block-start:1px solid var(--line)}.tile p{margin:0;color:var(--muted)}
+ol .tile{display:grid;grid-template-columns:2ch 1fr;column-gap:10px}ol .tile p{grid-column:2}.kicker{color:var(--lime);font-weight:700}
+.status{color:var(--link);font-size:.78rem}.status+ h3{margin-block-start:4px}
+.chips{display:flex;gap:6px 15px;flex-wrap:wrap;list-style:none;padding:0;margin-block:8px 12px}.chips li{border-inline-start:2px solid var(--line);padding-inline-start:8px}
+.intro,.note,.limits li,.pane p,footer{color:var(--muted)}.note{font-size:.86rem;margin-block:12px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-block:12px}
+.tabs button{font:600 .82rem var(--mono);cursor:pointer;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--control);padding:7px 9px}
+.tabs button[aria-selected=true]{background:var(--lime);color:var(--canvas);border-color:var(--lime)}
+.pane{background:var(--terminal);border:1px solid var(--line);border-radius:var(--control);padding:12px}.pane p{margin:0}.command{color:var(--link);margin-block-start:6px}
+.limits ul{margin:0;padding-inline-start:1.3em}.limits li+li{margin-block-start:8px}
+footer{border-block-start:1px solid var(--line)}
+@media(max-width:560px){.diff{grid-template-columns:minmax(0,1fr)}.diff-side+ .diff-side{border-inline-start:0;border-block-start:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){.diff pre{animation:reveal .45s ease-out both}.diff .added pre{animation-delay:.09s}@keyframes reveal{from{opacity:.2}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style data-ctl>.pane,.tabs button{border-color:#586254}</style><style data-community-style>
+:root {
+      --c1: #38bdf8; /* Primary brand accent (Sky 400 - contrast ~11:1 on #0b0f17) */
+      --c2: #34d399; /* Secondary brand accent (Emerald 400 - contrast ~11.2:1 on #0b0f17) */
+      --bg: #0b0f17; /* Required dark background */
+      --surface: #121824; /* Elevated card surface */
+      --surface-hover: #192233; /* Surface hover background */
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc; /* Luminance 0.95 - contrast > 18:1 on #0b0f17 */
+      --text-secondary: #e2e8f0; /* Contrast > 14:1 on #0b0f17 */
+      --text-muted: #94a3b8; /* Contrast > 6.5:1 on #0b0f17 and > 5.5:1 on card */
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.3);
+      --warning-text: #fcd34d; /* Contrast > 13:1 on #0b0f17 and warning bg */
+      --focus-ring: #34d399;
+      --radius-lg: 1rem;
+      --radius-md: 0.625rem;
+      --radius-sm: 0.375rem;
+    }
+
+    /* ------------------------------------------------------------
+       Community Section (Logical CSS Properties for LTR & RTL)
+       ------------------------------------------------------------ */
+    #community {
+      inline-size: 100%;
+      max-inline-size: 1100px;
+      margin-inline: auto;
+      padding-block: 2rem;
+    }
+
+    .community-header {
+      text-align: center;
+      margin-block-end: 2.75rem;
+      max-inline-size: 680px;
+      margin-inline: auto;
+    }
+
+    .community-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.75rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-block-end: 0.875rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .community-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-block-end: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .community-subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Two cards side by side, stacked on narrow screens (< 768px) */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .community-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    }
+
+    .community-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-head {
+      margin-block-end: 1.5rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .card-icon {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.contribute {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card-icon.support {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--c2);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .card-icon svg {
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+    }
+
+    .card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-summary {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Links List */
+    .community-links {
+      list-style: none; padding: 0; margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    /* Interactive Link Target: 44px minimum touch target size */
+    .community-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding-block: 0.625rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .community-link-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* Visible Focus Rings */
+    .community-link-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    .link-inner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .link-symbol {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      flex-shrink: 0;
+      color: var(--c1);
+    }
+
+    .community-card:nth-child(2) .link-symbol {
+      color: var(--c2);
+    }
+
+    .link-text {
+      color: inherit;
+    }
+
+    .link-badge {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-inline-start: auto;
+      padding-inline: 0.5rem;
+      padding-block: 0.125rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .link-chevron {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+      opacity: 0.6;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .community-link-btn:hover .link-chevron {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    [dir="rtl"] .community-link-btn:hover .link-chevron {
+      transform: translate(-2px, -2px) scaleX(-1);
+    }
+
+    [dir="rtl"] .link-chevron {
+      transform: scaleX(-1);
+    }
+
+    /* Crypto Security Warning Box */
+    .crypto-notice {
+      margin-block-start: 1.25rem;
+      padding-block: 0.75rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      color: var(--warning-text);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .crypto-notice svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex-shrink: 0;
+      margin-block-start: 0.125rem;
+    }
+
+    .crypto-notice strong {
+      font-weight: 700;
+    }
+
+    /* ------------------------------------------------------------
+       Hideable Links via data-empty Attribute
+       Documentation: Adding 'data-empty' or 'data-empty="true"'
+       to an <a> element or its containing <li> hides the link
+       when its placeholder value is unconfigured or empty.
+       ------------------------------------------------------------ */
+    [data-empty],
+    [data-empty="true"],
+    li:has(> [data-empty]),
+    li:has(> [data-empty="true"]) {
+      display: none !important;
+    }
+
+    /* ------------------------------------------------------------
+       Accessibility: prefers-reduced-motion
+       ------------------------------------------------------------ */
+    @media (prefers-reduced-motion: reduce) {
+      }
+</style>
+<style data-mk-footer-style>
+footer.mk-footer{display:block;inline-size:min(72rem,calc(100% - 3rem));margin:3rem auto 0;padding:2.5rem 0 1.5rem;border:0;border-block-start:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:.9rem;line-height:1.55;text-align:start}
+.mk-footer .mk-f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:2rem 2.5rem}
+.mk-footer .mk-f-h{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.mk-footer:lang(ar) .mk-f-h,.mk-footer[dir=rtl] .mk-f-h{letter-spacing:0;text-transform:none;font-size:.85rem}
+.mk-footer nav{display:block;padding:0;margin:0;border:0;block-size:auto;min-block-size:0;position:static}
+.mk-footer ul{list-style:none;margin:0;padding:0}
+.mk-footer li{margin:0}
+.mk-footer a{color:inherit;opacity:.82;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);display:inline-block;padding:.2rem 0}
+.mk-footer a:hover{opacity:1}
+.mk-footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px;opacity:1}
+.mk-footer .mk-f-name{display:block;font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.mk-footer .mk-f-muted{opacity:.7;margin:0}
+.mk-footer .mk-f-note{margin:1.5rem 0 0;opacity:.7}
+.mk-footer .mk-f-bar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;margin-block-start:2rem;padding-block-start:1rem;border-block-start:1px solid color-mix(in srgb,currentColor 12%,transparent);opacity:.75;font-size:.82rem}
+</style>
+<style data-play-style>
+
+#play [data-play-open]{min-block-size:44px}
+.play-dialog:not([open]){display:none}
+.play-note{margin-block:.5rem 0;color:var(--muted,var(--mute,currentColor))}
+.play-dialog{box-sizing:border-box;inline-size:min(96vw,1100px);block-size:86vh;margin:auto;padding:0;border:1px solid var(--border,var(--line,var(--rule,currentColor)));border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:var(--paper,var(--panel,Canvas));color:inherit;overflow:auto}
+.play-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.play-dialog::backdrop{background:rgb(0 0 0 / 65%)}
+.play-dialog-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;padding:.5rem .75rem}
+.play-dialog-bar a{font-size:.875rem}
+.play-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.75rem}
+.play-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-end:auto}
+.play-tabs button{min-block-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-tabs button[aria-pressed=true]{background:var(--play-accent,currentColor);color:var(--play-on,Canvas);border-color:transparent}
+.play-close{min-block-size:44px;min-inline-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-dialog iframe{display:block;inline-size:100%;block-size:100%;border:0}
+#play [data-play-open]:focus-visible,.play-dialog :focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.7)}
+.play-dialog iframe:focus-visible{outline-offset:-3px}
+[hidden]{display:none!important}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/schemaproof/og.png">
+<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
+.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
+html[dir=rtl] .mk-progress{transform-origin:100% 50%}
+.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
+.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
+.mk-hero{position:relative;isolation:isolate}
+.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
+.mk-rv.mk-in{opacity:1;transform:none}
+.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
+@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
+.mk-shine{position:relative;overflow:hidden}
+.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
+.mk-shine:hover::after{inset-inline-start:120%}
+@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation">
+  <a class="brand" href="#top"><svg viewBox="0 0 76 84" width="32" height="36" aria-hidden="true"><path d="M24 13h-5l-6 6v15l-8 8 8 8v15l6 6h5m28-58h5l6 6v15l8 8-8 8v15l-6 6h-5M25 43l9 9 17-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><bdi>SchemaProof</bdi></a>
+  <div class="navlinks"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#install">Install</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="ar/index.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></div>
+</nav></header>
+<main class="wrap" id="top" tabindex="-1">
+<div class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">OpenAPI contract review</div>
+    <h1>Catch breaking changes.<strong>See what they touch.</strong></h1>
+    <p class="lead">SchemaProof compares two OpenAPI specs and points your coding agent to client lines that may need to change. Every finding comes with a fix.</p>
+    <div class="actions"><a class="button primary" href="#install">Add to your agent</a><a href="#how">See the workflow</a><a class="button" href="#play">Play the 2-minute demo</a></div>
+    
+  </div>
+  <figure class="console" aria-labelledby="catch">
+   <figcaption class="diff-caption"><strong id="catch">The Catch</strong><bdi lang="en">GET /orders/{id} · Order</bdi></figcaption>
+   <div class="diff" dir="ltr" lang="en"><div class="diff-side removed"><h2>examples/v1/openapi.json</h2><pre><code><span>−</span> "order_id": {"type": "string"}</code></pre></div>
+<div class="diff-side added"><h2>examples/v2/openapi.json</h2><pre><code><span>+</span> "orderId": {"type": "string"}</code></pre></div></div>
+   <h2 class="finding-title">Recorded finding</h2>
+   <pre class="hit" dir="ltr" lang="en"><code><b>ERROR SS-09 GET /orders/{id}</b>
+  response 200 application/json: order_id
+  Field 'order_id' removed; 'orderId' added (likely rename); clients break either way.
+  [CRITICAL] lib/models/order_model.dart:4  property declaration order_id
+  [CRITICAL] lib/models/order_model.dart:6  member access .order_id
+  [CRITICAL] lib/models/order_model.dart:9  quoted key 'order_id'
+  [CRITICAL] src/order.ts:4  property declaration order_id
+  [CRITICAL] src/order.ts:8  member access .order_id
+  Fix: Ship both field names until clients have migrated.<span class="summary">schemaproof: 5 breaking, 0 warnings, 0 info</span></code></pre>
+   <details><summary>View demo command and full recorded output</summary>
+     <pre class="transcript" dir="ltr" lang="en"><code>$ python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client</code></pre>
+     <pre class="output" dir="ltr" lang="en"><code>ERROR SS-01 DELETE /orders/{id}
+  operation
+  Operation removed.
+  Fix: Restore the operation or version the endpoint.
+ERROR SS-04 GET /orders/{id}
+  parameter query limit
+  Parameter became required.
+  Fix: Keep inputs optional and no stricter than before until clients are ready.
+ERROR SS-09 GET /orders/{id}
+  response 200 application/json: order_id
+  Field 'order_id' removed; 'orderId' added (likely rename); clients break either way.
+  [CRITICAL] lib/models/order_model.dart:4  property declaration order_id
+  [CRITICAL] lib/models/order_model.dart:6  member access .order_id
+  [CRITICAL] lib/models/order_model.dart:9  quoted key 'order_id'
+  [CRITICAL] src/order.ts:4  property declaration order_id
+  [CRITICAL] src/order.ts:8  member access .order_id
+  Fix: Ship both field names until clients have migrated.
+ERROR SS-03 GET /orders/{id}
+  response 200 application/json: id
+  Type or format changed.
+  [CRITICAL] lib/models/order_model.dart:3  property declaration id
+  [CRITICAL] lib/models/order_model.dart:6  member access .id
+  [CRITICAL] lib/models/order_model.dart:9  quoted key 'id'
+  [CRITICAL] src/order.ts:3  property declaration id
+  Fix: Preserve the existing type and format, or version the endpoint.
+ERROR SS-05 POST /orders
+  request body application/json: status
+  Accepted enum values narrowed.
+  [POSSIBLE] lib/models/order_model.dart:14  quoted key 'status'
+  [POSSIBLE] src/order.ts:10  property declaration status
+  Fix: Continue accepting the previous enum values and alternatives.
+schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
+   </details>
+   <dl class="metrics"><div><dt>rules</dt><dd>13</dd></div><div><dt>standard-library script</dt><dd>1</dd></div><div><dt>runtime dependencies</dt><dd>0</dd></div></dl>
+ </figure>
+</div>
+<div class="review">
+<section id="play" style="--play-accent:#b8f23c;--play-on:#111"><h2>Feel the problem in 2 minutes</h2><p class="play-copy"><strong>Find the break.</strong> <a href="./play/index.html">Play Breaking Court</a>: spot the schema change that breaks clients and rule on it.</p><div class="play-actions"><button type="button" class="button primary" data-play-open="./play/index.html" hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">Play now</button></div><p class="play-note" id="play-note">Simulated training exercise, not a real scan result.</p><dialog class="play-dialog" id="play-dialog" aria-label="Interactive training game"><div class="play-dialog-bar"><a href="./play/index.html" target="_self" data-play-full>Open full page</a><button type="button" class="play-close" aria-label="Close">Close</button></div><iframe title="Interactive training game" allow="autoplay 'none'; fullscreen" tabindex="0"></iframe></dialog></section>
+<section id="how">
+  <h2>From contract diff to client line</h2>
+  <div class="section-body">
+  <ol class="tiles">
+    <li class="tile"><span class="kicker" aria-hidden="true">1</span><h3>Read the two specs</h3><p>Give your agent the old and new OpenAPI 3.x specs as JSON or supported YAML.</p></li>
+    <li class="tile"><span class="kicker" aria-hidden="true">2</span><h3>Compare the contracts</h3><p>Review changes such as removed fields, changed types, stricter inputs and narrowed request enums.</p></li>
+    <li class="tile"><span class="kicker" aria-hidden="true">3</span><h3>Trace and review</h3><p>Open the matched Dart, TypeScript or JavaScript lines and use the suggested fix to plan the rollout.</p></li>
+  </ol>
+  </div>
+</section>
+<section id="agents">
+  <h2>Agent adapters</h2>
+  <div class="section-body">
+  <p class="intro">The vendor instructions for these tools were checked locally against vendor documentation. Live installation and discovery are unverified.</p>
+  <ul class="chips"><li><bdi>Claude Code</bdi></li><li><bdi>OpenAI Codex</bdi></li><li><bdi>Gemini CLI</bdi></li><li><bdi>OpenCode</bdi></li><li><bdi>GitHub Copilot</bdi></li><li><bdi>skills CLI</bdi></li></ul>
+  <p class="note">Google Antigravity and Claude.ai also have vendor instructions. Their workflows are untested.</p>
+  </div>
+</section>
+<section id="install">
+  <h2>Install</h2>
+  <div class="section-body">
+  <p class="intro">Follow the README steps for your agent. The repository owner is still the <code dir="ltr">QidarSarhan</code> placeholder.</p>
+  <div class="tabs" role="tablist" aria-label="Agent adapters">
+    <button type="button" role="tab" id="install-tab-0" aria-controls="install-panel-0" aria-selected="true" tabindex="0">Claude Code</button>
+    <button type="button" role="tab" id="install-tab-1" aria-controls="install-panel-1" aria-selected="false" tabindex="-1">Codex</button>
+    <button type="button" role="tab" id="install-tab-2" aria-controls="install-panel-2" aria-selected="false" tabindex="-1">Gemini CLI</button>
+    <button type="button" role="tab" id="install-tab-3" aria-controls="install-panel-3" aria-selected="false" tabindex="-1">OpenCode</button>
+    <button type="button" role="tab" id="install-tab-4" aria-controls="install-panel-4" aria-selected="false" tabindex="-1">GitHub Copilot</button>
+    <button type="button" role="tab" id="install-tab-5" aria-controls="install-panel-5" aria-selected="false" tabindex="-1">Antigravity</button>
+    <button type="button" role="tab" id="install-tab-6" aria-controls="install-panel-6" aria-selected="false" tabindex="-1">skills CLI</button>
+    <button type="button" role="tab" id="install-tab-7" aria-controls="install-panel-7" aria-selected="false" tabindex="-1">Claude.ai</button>
+  </div>
+  <div class="pane" role="tabpanel" id="install-panel-0" aria-labelledby="install-tab-0" tabindex="0"><p>Run the README plugin commands in Claude Code.</p>
+    <pre class="command" dir="ltr"><code>/plugin marketplace add QidarSarhan/schemaproof
+/plugin install schemaproof@schemaproof</code></pre></div>
+  <div class="pane" role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.agents/skills/</code> or <code dir="ltr">~/.agents/skills/</code>.</p></div>
+  <div class="pane" role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.gemini/skills/</code>.</p></div>
+  <div class="pane" role="tabpanel" id="install-panel-3" aria-labelledby="install-tab-3" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.opencode/skills/</code>.</p></div>
+  <div class="pane" role="tabpanel" id="install-panel-4" aria-labelledby="install-tab-4" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.github/skills/</code> or <code dir="ltr">~/.copilot/skills/</code>.</p></div>
+  <div class="pane" role="tabpanel" id="install-panel-5" aria-labelledby="install-tab-5" tabindex="0" hidden><p>Copy the skill into <code dir="ltr">.agents/skills/schemaproof/</code> or <code dir="ltr">~/.gemini/config/skills/schemaproof/</code>.</p></div>
+  <div class="pane" role="tabpanel" id="install-panel-6" aria-labelledby="install-tab-6" tabindex="0" hidden><p>Run the README command after the repository owner is resolved.</p>
+    <pre class="command" dir="ltr"><code>npx skills add QidarSarhan/schemaproof --skill schemaproof</code></pre></div>
+  <div class="pane" role="tabpanel" id="install-panel-7" aria-labelledby="install-tab-7" tabindex="0" hidden><p>Upload <code dir="ltr">schemaproof-skill.zip</code> as a custom skill.</p></div>
+  <p class="note">For copy-based installs, use the README’s bundled skill archive or the named folder as instructed.</p>
+  </div>
+</section>
+<section id="evidence">
+  <h2>Evidence</h2>
+  <div class="section-body">
+  <div class="tiles">
+    <article class="tile"><span class="status" lang="en" dir="ltr">DOCUMENTED</span><h3>Recorded fixture run</h3><p>The bundled orders demo reports 5 breaking changes, 0 warnings and 0 info findings. The repository defines 144 test methods.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">PARTIAL</span><h3>Client trace coverage</h3><p><bdi>[CRITICAL]</bdi> uses the last class or interface declaration as a clue. <bdi>[POSSIBLE]</bdi> means the field name alone matched.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">UNVERIFIED</span><h3>Live installs</h3><p>Local vendor documentation checks are complete for the listed tools. Live registry installs and discovery remain unverified.</p></article>
+  </div>
+  </div>
+</section>
+<section id="limits">
+  <h2>Limits of the check</h2>
+  <div class="section-body">
+  <div class="limits"><ul>
+    <li>SchemaProof reads OpenAPI 3.x as JSON or a YAML subset. Known unsupported YAML constructs are rejected. Use full OpenAPI validation separately.</li>
+    <li>Response header changes on compared statuses, removed or relocated request parameters, effective security changes, callbacks and webhooks produce SS-90 review warnings. Referenced callback and webhook payloads are outside this check. Servers, operationId and discriminator remain unchecked.</li>
+    <li>The comparison ignores readOnly/writeOnly direction, which can produce false positives. A charset change can be reported as a media-type removal.</li>
+    <li>Client tracing uses text matches. Results can include lines outside the class or interface, and serialized-name mappings are outside its coverage. A clean run leaves compatibility unproven.</li>
+  </ul></div>
+  </div>
+</section>
+</div>
+
+<section id="community" aria-labelledby="community-heading">
+    <div class="community-header">
+      <span class="community-kicker">Get Involved</span>
+      <h2 id="community-heading" class="community-title">Join Our Community</h2>
+      <p class="community-subtitle">Whether you are submitting pull requests, or helping others debug, your participation powers this project.</p>
+    </div>
+
+    <div class="community-grid">
+      <!-- Card 1: Contribute -->
+      <article class="community-card" aria-labelledby="contribute-title">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div class="card-icon contribute" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"></circle>
+                <circle cx="6" cy="6" r="3"></circle>
+                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                <line x1="6" y1="9" x2="6" y2="21"></line>
+              </svg>
+            </div>
+            <h3 id="contribute-title" class="card-title">Contribute</h3>
+          </div>
+          <p class="card-summary">Help shape the codebase, report defects, join technical architectural discussions, or claim your first open issue.</p>
+        </div>
+
+        <ul class="community-links">
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/schemaproof/issues">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span class="link-text">Issues</span>
+              </span>
+              <span class="link-badge">Bug tracker</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/schemaproof/discussions">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="link-text">Discussions</span>
+              </span>
+              <span class="link-badge">Forum</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/schemaproof/releases">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span class="link-text">Releases</span>
+              </span>
+              <span class="link-badge">Changelog</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/schemaproof/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="link-text">Good first issues</span>
+              </span>
+              <span class="link-badge">Starter tasks</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Card 2: Support -->
+      </div>
+  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
+</main>
+<footer class="mk-footer" data-mk-footer>
+<div class="mk-f-grid">
+<div><span class="mk-f-name">SchemaProof</span><p class="mk-f-muted">Part of the OmniMesh ecosystem</p></div>
+<nav aria-label="Project"><p class="mk-f-h">Project</p><ul><li><a href="https://github.com/QidarSarhan/schemaproof" rel="noopener">Source code</a></li><li><a href="https://github.com/QidarSarhan/schemaproof/issues" rel="noopener">Issues</a></li><li><a href="https://github.com/QidarSarhan/schemaproof/discussions" rel="noopener">Discussions</a></li><li><a href="https://github.com/QidarSarhan/schemaproof/releases" rel="noopener">Releases</a></li></ul></nav>
+<nav aria-label="Explore"><p class="mk-f-h">Explore</p><ul><li><a href="play/index.html">Play</a></li><li><a href="ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="#">Back to top</a></li></ul></nav>
+<nav aria-label="Legal"><p class="mk-f-h">Legal</p><ul><li>License: Apache-2.0</li><li><a href="https://github.com/QidarSarhan/schemaproof/blob/main/LICENSE" rel="noopener">Read the license</a></li><li>No tracking scripts on this site.</li></ul></nav>
+</div>
+<div class="mk-f-bar"><span>© 2026 Qidar Sarhan</span><span>Pre-release: not yet published</span></div>
+</footer>
+<script>
+
+const list = document.querySelector('[role=tablist]');
+const tabs = [...list.querySelectorAll('button')];
+function activate(tab) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', selected);
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+list.addEventListener('click', event => {
+  const tab = event.target.closest('button');
+  if (tab) activate(tab);
+});
+list.addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  const rtl = document.documentElement.dir === 'rtl';
+  const offsets = {ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1};
+  let next;
+  if (event.key === 'Home') next = tabs[0];
+  else if (event.key === 'End') next = tabs.at(-1);
+  else if (Object.hasOwn(offsets, event.key)) next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length];
+  if (next) {
+    event.preventDefault();
+    activate(next);
+    next.focus();
+  }
+});
+</script>
+<script data-play>
+
+(function () {
+  'use strict';
+  var section = document.getElementById('play');
+  if (!section) return;
+  var openers = section.querySelectorAll('[data-play-open]');
+  var dialog = section.querySelector('.play-dialog');
+  if (!dialog || !openers.length) return;
+  if (typeof dialog.showModal !== 'function') {
+    // No <dialog> support: openers become plain links to the full game pages.
+    openers.forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () { window.location.href = btn.getAttribute('data-play-open'); });
+    });
+    return;
+  }
+  var frame = dialog.querySelector('iframe');
+  var full = dialog.querySelector('[data-play-full]');
+  var tabs = dialog.querySelectorAll('[data-game-tab]');
+  var last = null;
+  function load(src) {
+    frame.src = src;
+    if (full) full.href = src;
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-game-tab') === src ? 'true' : 'false');
+    });
+  }
+  openers.forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (dialog.open) return;
+      last = btn;
+      dialog.showModal();
+      load(btn.getAttribute('data-play-open'));
+      frame.focus();
+    });
+  });
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      load(tab.getAttribute('data-game-tab'));
+      frame.focus();
+    });
+  });
+  frame.addEventListener('load', function () {
+    if (!dialog.open || !frame.contentDocument) return;
+    // Keyboard events within the game do not bubble to the dialog.
+    frame.contentDocument.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !dialog.open) return;
+      event.preventDefault();
+      dialog.close();
+    }, true);
+  });
+  dialog.querySelector('.play-close').addEventListener('click', function () {
+    dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    frame.removeAttribute('src');
+    if (last) last.focus();
+  });
+})();
+
+</script>
+<script data-mk>window.__MK={"scene": "diff", "float": ".console", "c1": "#b8f23c", "c2": "#e6ffb0", "ok": "#2bd576", "cx": 0.8, "cy": 0.45, "size": 0.62, "alpha": 0.3};
+if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
+/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
+(function () {
+  'use strict';
+  var C = window.__MK || {};
+  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
+  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
+  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var RM = !!(motionPreference && motionPreference.matches);
+  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var doc = document, root = doc.documentElement;
+  var motionCallbacks = [];
+  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
+  function updateMotionPreference(event) {
+    RM = event.matches;
+    motionCallbacks.forEach(function (callback) { callback(); });
+  }
+  if (motionPreference) {
+    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
+    else motionPreference.addListener(updateMotionPreference);
+  }
+  root.style.setProperty('--mk-c1', C.c1);
+  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
+
+  function findHero() {
+    var h = doc.querySelector('h1'); if (!h) return null;
+    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
+    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
+      if (e.getBoundingClientRect().height <= lim) best = e; else break;
+      e = e.parentElement;
+    }
+    return best;
+  }
+  var hero = findHero();
+
+  function initProgress() {
+    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(bar);
+    var tick = false;
+    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
+    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
+  }
+
+  function initHeroIntro() {
+    if (!hero) return;
+    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
+    var seen = [], i = 0;
+    $$(sel, hero).forEach(function (el) {
+      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
+      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
+    });
+    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
+  }
+
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
+    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
+    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
+        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) {
+      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
+      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
+      el.classList.add('mk-rv');
+      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
+      io.observe(el);
+    });
+    if (!FINE) return;
+    $$('.mk-tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (RM) return;
+        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+    motionCallbacks.push(function () {
+      if (!RM) return;
+      $$('.mk-tilt').forEach(function (el) {
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      });
+    });
+  }
+
+  function initCounters() {
+    if (!('IntersectionObserver' in window)) return;
+    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
+      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
+        leaves.splice(leaves.indexOf(en.target), 1);
+        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
+        el.setAttribute('aria-label', String(n));
+        (function step(now) {
+          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(n * v));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    function applyMotionPreference() {
+      if (RM) io.disconnect();
+      else leaves.forEach(function (el) { io.observe(el); });
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
+  var B = {};
+  B.shield = function () {
+    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
+    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
+    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
+    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
+    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
+    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
+    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
+    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
+    return { n: n, e: e, dn: n.length };
+  };
+  B.arch = function () {
+    var n = [], e = [], R = 1, seg = 16, i;
+    [-.45, .45].forEach(function (z) {
+      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
+      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
+      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
+      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
+    });
+    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
+    var dn = n.length, g = n.length;
+    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
+    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
+    return { n: n, e: e, dn: dn };
+  };
+  B.mask = function () {
+    var P = [], n = [], i, base = [];
+    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
+    n.push([1.25, .1, .4]);
+    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
+  };
+  B.lattice = function () {
+    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
+    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
+      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
+      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
+    }
+    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
+  };
+  B.diff = function () {
+    var P = [], n = [], e = [], i;
+    [-.55, .55].forEach(function (z, pl) {
+      for (i = 0; i < 8; i++) {
+        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
+        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
+      }
+    });
+    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
+    return { n: n, e: e, dn: n.length, polys: P };
+  };
+  B.grid = function () {
+    var n = [], e = [], W = 13, H = 8, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
+    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
+  };
+  var CFG = {
+    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
+    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
+    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
+    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
+    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
+    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
+  };
+
+  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
+
+  function initScene() {
+    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
+    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
+    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
+    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
+    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
+    var ctx = canvas.getContext('2d'); if (!ctx) return;
+    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
+    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
+    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
+    var frameId;
+    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
+      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
+      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
+      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
+    }
+    function pr(v) {
+      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
+      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
+      return [CX + x1 * S * s, CY + y2 * S * s, s];
+    }
+    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
+    function draw(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
+      if (sc.polys) {
+        sc.polys.forEach(function (p) {
+          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
+          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
+          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
+          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
+          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
+        });
+      }
+      ctx.lineWidth = 1.2;
+      sc.e.forEach(function (ed) {
+        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      var pulse = (t * .32) % 1, dn = sc.dn || 0;
+      for (i = 0; i < dn; i++) {
+        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
+        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
+        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
+        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
+      }
+      if (sc.focus != null) {
+        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
+        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
+      }
+    }
+    function frame(now) {
+      if (RM || stopped) return;
+      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
+      var t = now / 1000;
+      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
+      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
+      if (sc.upd) sc.upd(t);
+      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
+      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
+      draw(t); frameId = requestAnimationFrame(frame);
+    }
+    function staticScene() {
+      if (sc.upd) sc.upd(2.2);
+      ax = cfg.ax; ay = cfg.ay;
+      draw(2.2);
+    }
+    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
+    function applyMotionPreference() {
+      window.__MKstats.rm = RM;
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        last = 0; slow = 0; mx = .5; my = .5;
+        staticScene();
+      } else if (!stopped) {
+        frameId = requestAnimationFrame(frame);
+      }
+    }
+    size();
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+
+  function initFloat() {
+    if (!C.float) return;
+    var el = doc.querySelector(C.float); if (!el) return;
+    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
+    var frameId;
+    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+    function loop() {
+      if (RM) return;
+      if (vis && !doc.hidden) {
+        cx += (mx - cx) * .08; cy += (my - cy) * .08;
+        var ry = sgn * cx * -2.2, rx = cy * 1.6;
+        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+      frameId = requestAnimationFrame(loop);
+    }
+    function applyMotionPreference() {
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        mx = 0; my = 0; cx = 0; cy = 0;
+        Object.assign(el.style, originalStyle);
+      } else {
+        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
+        loop();
+      }
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  function boot() {
+    RM = !!(motionPreference && motionPreference.matches);
+    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
