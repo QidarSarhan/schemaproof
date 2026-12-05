@@ -1,0 +1,6 @@
+{
+  "name": "schemaproof",
+  "version": "0.1.0",
+  "description": "Compare two versions of an OpenAPI 3.x spec and report breaking changes, then list text matches for changed fields in Flutter (Dart) and TypeScript/JavaScript clients. Use when changing an API, reviewing an OpenAPI diff, or before releasing a backend change that mobile or web clients depend on. قارن ملف OpenAPI الجديد بالقديم، وراجع التغييرات اللي ممكن تكسر API، وحدد أسطر Dart وTypeScript اللي تحتاج مراجعة قبل الإصدار. Not for migration lock reviews, architecture planning, local secret masking, MENA payment flows, or spreadsheet conversion.",
+  "contextFileName": "GEMINI.md"
+}

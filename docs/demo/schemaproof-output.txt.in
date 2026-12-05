@@ -1,0 +1,32 @@
+ERROR SS-01 DELETE /orders/{id}
+  operation
+  Operation removed.
+  Fix: Restore the operation or version the endpoint.
+ERROR SS-04 GET /orders/{id}
+  parameter query limit
+  Parameter became required.
+  Fix: Keep inputs optional and no stricter than before until clients are ready.
+ERROR SS-09 GET /orders/{id}
+  response 200 application/json: order_id
+  Field 'order_id' removed; 'orderId' added (likely rename); clients break either way.
+  [CRITICAL] lib/models/order_model.dart:4  property declaration order_id
+  [CRITICAL] lib/models/order_model.dart:6  member access .order_id
+  [CRITICAL] lib/models/order_model.dart:9  quoted key 'order_id'
+  [CRITICAL] src/order.ts:4  property declaration order_id
+  [CRITICAL] src/order.ts:8  member access .order_id
+  Fix: Ship both field names until clients have migrated.
+ERROR SS-03 GET /orders/{id}
+  response 200 application/json: id
+  Type or format changed.
+  [CRITICAL] lib/models/order_model.dart:3  property declaration id
+  [CRITICAL] lib/models/order_model.dart:6  member access .id
+  [CRITICAL] lib/models/order_model.dart:9  quoted key 'id'
+  [CRITICAL] src/order.ts:3  property declaration id
+  Fix: Preserve the existing type and format, or version the endpoint.
+ERROR SS-05 POST /orders
+  request body application/json: status
+  Accepted enum values narrowed.
+  [POSSIBLE] lib/models/order_model.dart:14  quoted key 'status'
+  [POSSIBLE] src/order.ts:10  property declaration status
+  Fix: Continue accepting the previous enum values and alternatives.
+schemaproof: 5 breaking, 0 warnings, 0 info

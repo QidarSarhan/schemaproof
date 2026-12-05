@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SchemaProof: from problem to value</title>
+<desc id="d">An API change that looks harmless in review can crash an installed mobile app whose users have not updated. In the OpenAPI diff documentation we reviewed, we found no Dart or TypeScript client-line tracing. A separate agent skill links C# contracts to TS/JS consumers from source. schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">SchemaProof</text>
+<text x="60" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start">Breaking-change check for OpenAPI specs and their clients</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="82" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start">1. The problem</text>
+<text x="82" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">An API change that looks</text>
+<text x="82" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">harmless in review can</text>
+<text x="82" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">crash an installed</text>
+<text x="82" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">mobile app whose users</text>
+<text x="82" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">have not updated.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">In the OpenAPI diff</text>
+<text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">documentation we</text>
+<text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">reviewed, we found no</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Dart or TypeScript</text>
+<text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">client-line tracing. A</text>
+<text x="377" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">separate agent skill</text>
+<text x="377" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">links C# contracts to</text>
+<text x="377" y="417" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">TS/JS consumers from</text>
+<text x="377" y="441" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">source.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">schemaproof gives your</text>
+<text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">agent 1 standard-library</text>
+<text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">script with 13 rules and</text>
+<text x="672" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">text matches for</text>
+<text x="672" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">potentially affected</text>
+<text x="672" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">client lines.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Breaks found before</text>
+<text x="967" y="267" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">release</text>
+<text x="967" y="292" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Removed response fields,</text>
+<text x="967" y="312" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">type changes and narrowed</text>
+<text x="967" y="332" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">request enums show up in</text>
+<text x="967" y="353" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">review.</text>
+<text x="967" y="387" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Client lines named</text>
+<text x="967" y="412" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Dart and TypeScript files</text>
+<text x="967" y="432" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">and line numbers, ready to</text>
+<text x="967" y="453" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">read.</text>
+<text x="967" y="487" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Optional additions are</text>
+<text x="967" y="510" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">reported as info</text>
+<text x="967" y="535" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Optional additions are info</text>
+<text x="967" y="555" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">only, and unsure matches are</text>
+<text x="967" y="575" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">marked as possible.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Ship the change, not the crash report.</text>
+</svg>

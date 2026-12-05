@@ -1,0 +1,115 @@
+{
+    "name":  "schemaproof",
+    "display_name":  "SchemaProof",
+    "short_description":  "Breaking-change check for OpenAPI specs and their clients",
+    "default_prompt":  "Use $schemaproof to check this OpenAPI change for breaking changes and affected client code.",
+    "allow_implicit_invocation":  true,
+    "keywords":  [
+                     "openapi",
+                     "breaking-changes",
+                     "api-contract",
+                     "flutter",
+                     "dart",
+                     "typescript",
+                     "diff",
+                     "compatibility"
+                 ],
+    "repo":  "QidarSarhan/schemaproof",
+    "facts":  {
+                  "scripts":  {
+                                  "value":  1,
+                                  "label":  "standard-library script"
+                              },
+                  "rules":  {
+                                "value":  13,
+                                "label":  "rules (9 error, 2 warn, 2 info)"
+                            },
+                  "dependencies":  {
+                                       "value":  0,
+                                       "label":  "runtime dependencies"
+                                   }
+              },
+    "pipeline":  [
+                     {
+                         "title":  "Read both specs",
+                         "detail":  "OpenAPI 3.x as JSON or a simple YAML subset, as text. No server, no network."
+                     },
+                     {
+                         "title":  "Compare contracts",
+                         "detail":  "Removed or renamed response fields, type changes, stricter inputs and narrowed request enums."
+                     },
+                     {
+                         "title":  "Trace the clients",
+                         "detail":  "Text matches in Dart and TypeScript/JavaScript are listed by file and line for review."
+                     },
+                     {
+                         "title":  "Explain the fix",
+                         "detail":  "Every finding names a safer way to roll the change out."
+                     }
+                 ],
+    "limits":  [
+                   "OpenAPI 3.x only, as JSON or a YAML subset; the reader rejects known unsupported YAML constructs. This is not full OpenAPI validation.",
+                   "Response headers, removed or relocated request parameters, security requirements, callbacks and webhooks now emit SS-90 review warnings; servers, operationId and discriminator remain unchecked. A clean run does not prove compatibility.",
+                   "readOnly/writeOnly direction is ignored and can cause false positives; media-type charset changes can also be reported as removal.",
+                   "Client tracing is text matching in Dart and TypeScript/JavaScript, not a compiler. CRITICAL uses the last class/interface declaration and can include lines outside it; matches need review."
+               ],
+    "evidence": {
+        "cli_exit_contract": {
+            "claim": "diff defaults to --fail-on breaking (errors only). Exit 0 means no finding reaches the selected threshold, including --fail-on never. Exit 1 means the threshold is reached. Exit 2 means a usage or input error.",
+            "sources": [
+                "skills/schemaproof/scripts/schemaproof.py",
+                "tests/test_schemaproof.py",
+                "tests/test_claims_review.py"
+            ]
+        }
+    },
+    "story":  {
+                  "problem":  "An API change that looks harmless in review can crash an installed mobile app whose users have not updated.",
+                  "gap":  "In the OpenAPI diff documentation we reviewed, we found no Dart or TypeScript client-line tracing. A separate agent skill links C# contracts to TS/JS consumers from source.",
+                  "solution":  "schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.",
+                  "value":  [
+                                {
+                                    "title":  "Breaks found before release",
+                                    "detail":  "Removed response fields, type changes and narrowed request enums show up in review."
+                                },
+                                {
+                                    "title":  "Client lines named",
+                                    "detail":  "Dart and TypeScript files and line numbers, ready to read."
+                                },
+                                {
+                                    "title":  "Optional additions are reported as info",
+                                    "detail":  "Optional additions are info only, and unsure matches are marked as possible."
+                                }
+                            ],
+                  "motivation":  "Ship the change, not the crash report."
+              },
+    "story_ar":  {
+                     "problem":  "تغيير في الـ API يبدو بسيطًا وقت المراجعة قد يُسقط تطبيق جوال مثبّتًا لم يحدّثه مستخدموه بعد.",
+                     "gap":  "لم نجد في وثائق أدوات مقارنة OpenAPI التي راجعناها ما يشير إلى تتبّع أسطر شيفرة العملاء بلُغتَي Dart وTypeScript. وتوجد مهارة أخرى للوكيل تربط عقود C# بالشيفرة التي تستخدمها بلُغتَي TS/JS، اعتمادًا على الشيفرة المصدرية.",
+                     "solution":  "يوفر schemaproof لوكيلك سكربتًا واحدًا يعتمد على المكتبة القياسية ويضم 13 قاعدة، ويستخدم المطابقة النصية لتحديد أسطر شيفرة العميل التي قد تتأثر.",
+                     "value":  [
+                                   {
+                                       "title":  "تظهر التغييرات غير المتوافقة قبل الإصدار",
+                                       "detail":  "تظهر عند المراجعة الحقول المحذوفة من الاستجابة، والتغييرات في الأنواع، والقيود التي تقلّص مجموعة القيم المسموح بها في الطلب."
+                                   },
+                                   {
+                                       "title":  "أسطر العميل بأسمائها",
+                                       "detail":  "يعرض الفحص ملفات Dart وTypeScript وأرقام الأسطر لمراجعتها."
+                                   },
+                                   {
+                                       "title":  "الإضافات الاختيارية تظهر كمعلومات",
+                                       "detail":  "الإضافات الاختيارية معلومات فقط، والمطابقة غير المؤكدة تُوسَم بأنها محتملة."
+                                   }
+                               ],
+                     "motivation":  "أصدر التغيير، لا تقرير الانهيار."
+                 },
+    "brand":  {
+                  "background":  "#080a07",
+                  "surface":  "#171c15",
+                  "primary":  "#b8f23c",
+                  "text":  "#f0f4ed",
+                  "muted":  "#b4bfb0",
+                  "accent":  "#fb7185",
+                  "family_line":  false
+              }
+}

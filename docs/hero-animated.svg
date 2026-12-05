@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SchemaProof animated overview</title>
+<desc id="d">Breaking-change check for OpenAPI specs and their clients. Stages: Read both specs, Compare contracts, Trace the clients, Explain the fix.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><style>
+.a{animation:rise .7s ease-out backwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pulse{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.a{animation:none}.pulse{animation:none}.dot{display:none}}
+</style></defs>
+<rect width="1280" height="480" fill="#0f172a"/>
+<rect x="64" y="56" width="96" height="8" rx="4" fill="#fb7185" class="pulse"/>
+<g class="a" style="animation-delay:.1s"><text x="64" y="140" font-size="72" font-weight="800" fill="#ffffff" text-anchor="start">SchemaProof</text>
+</g>
+<g class="a" style="animation-delay:.4s"><text x="64" y="188" font-size="28" font-weight="400" fill="#cbd5e1" text-anchor="start">Breaking-change check for OpenAPI specs and their clients</text>
+</g>
+<g class="a" style="animation-delay:0.9s"><rect x="64" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="92" cy="280" r="14" fill="#fb7185"/><text x="92" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+<text x="116" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Read both specs</text>
+<text x="84" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">OpenAPI 3.x as JSON or a simple</text>
+<text x="84" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">YAML subset, as text. No</text>
+<text x="84" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">server, no network.</text>
+</g>
+<g class="a" style="animation-delay:1.4s"><rect x="358" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="386" cy="280" r="14" fill="#fb7185"/><text x="386" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+<text x="410" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Compare contracts</text>
+<text x="378" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Removed or renamed response</text>
+<text x="378" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">fields, type changes, stricter</text>
+<text x="378" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">inputs and narrowed request</text>
+<text x="378" y="377" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">enums.</text>
+</g>
+<g class="a" style="animation-delay:1.9s"><rect x="652" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="680" cy="280" r="14" fill="#fb7185"/><text x="680" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">3</text>
+<text x="704" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Trace the clients</text>
+<text x="672" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Text matches in Dart and</text>
+<text x="672" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">TypeScript/JavaScript are</text>
+<text x="672" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">listed by file and line for</text>
+<text x="672" y="377" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">review.</text>
+</g>
+<g class="a" style="animation-delay:2.4s"><rect x="946" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="974" cy="280" r="14" fill="#fb7185"/><text x="974" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>
+<text x="998" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Explain the fix</text>
+<text x="966" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Every finding names a safer way</text>
+<text x="966" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">to roll the change out.</text>
+</g>
+<line x1="92" y1="406" x2="974" y2="406" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/>
+<circle class="dot" cx="92" cy="406" r="7" fill="#fb7185"><animate attributeName="cx" values="92;386;680;974" dur="8s" repeatCount="indefinite"/></circle>
+<g class="a" style="animation-delay:2.9s"><text x="64" y="446" font-size="40" font-weight="800" fill="#fb7185" text-anchor="start">1</text>
+<text x="112" y="446" font-size="18" font-weight="500" fill="#cbd5e1" text-anchor="start">standard-library script</text>
+</g>
+<g class="a" style="animation-delay:3.2s"><text x="444" y="446" font-size="40" font-weight="800" fill="#fb7185" text-anchor="start">13</text>
+<text x="516" y="446" font-size="18" font-weight="500" fill="#cbd5e1" text-anchor="start">rules (9 error, 2 warn, 2 info)</text>
+</g>
+<g class="a" style="animation-delay:3.5s"><text x="824" y="446" font-size="40" font-weight="800" fill="#fb7185" text-anchor="start">0</text>
+<text x="872" y="446" font-size="18" font-weight="500" fill="#cbd5e1" text-anchor="start">runtime dependencies</text>
+</g>
+</svg>

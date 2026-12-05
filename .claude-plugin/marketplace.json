@@ -1,0 +1,14 @@
+{
+  "name": "schemaproof",
+  "description": "SchemaProof: Breaking-change check for OpenAPI specs and their clients",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "schemaproof",
+      "source": "./",
+      "description": "Breaking-change check for OpenAPI specs and their clients"
+    }
+  ]
+}
