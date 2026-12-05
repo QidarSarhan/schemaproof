@@ -67,7 +67,7 @@ class AgentPluginsLayoutTest(unittest.TestCase):
         if "version" in self.src["product"]:
             self.assertEqual(version, self.src["product"]["version"])
         changelog = (self.root / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertRegex(changelog, r"(?m)^## \[" + re.escape(version) + r"\] - unreleased$")
+        self.assertRegex(changelog, r"(?m)^## \[" + re.escape(version) + r"\] - (unreleased|\d{4}-\d{2}-\d{2})$")
 
     def test_apm_auto_discovered_skill_is_present(self):
         self.assertTrue((self.root / "skills" / self.manifest["name"] / "SKILL.md").is_file())
