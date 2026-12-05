@@ -2,7 +2,7 @@
 
 **فاحص للتغييرات الكاسرة في مواصفات OpenAPI، ينفذه وكيل البرمجة قبل الإصدار.** يقارن العقد القديم بالجديد، ويبلغ عن كسر محتمل، ويسرد مواضع المطابقات النصية للحقول التي تغيّرت في عملاء Flutter (Dart) وTypeScript/JavaScript.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/schemaproof/) · [الموقع بالعربية](https://QidarSarhan.github.io/schemaproof/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/schemaproof)](https://skills.sh/QidarSarhan/schemaproof)
 
 ![SchemaProof بنظرة سريعة](docs/at-a-glance.svg)
 
@@ -146,7 +146,7 @@ python3 -I scripts/schemaproof.py explain SS-09
 | OpenCode | unzip `schemaproof-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `schemaproof-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/schemaproof/` or `~/.gemini/config/skills/schemaproof/` |
-| skills CLI | `npx skills add QidarSarhan/schemaproof --skill schemaproof` |
+| skills CLI | `npx skills add QidarSarhan/schemaproof` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/schemaproof/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 

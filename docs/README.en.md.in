@@ -2,7 +2,7 @@
 
 **A breaking-change check for OpenAPI specs, run by your coding agent before the release.** It compares the old and new contract, reports potential breaks, and lists text matches for changed fields in Flutter (Dart) and TypeScript/JavaScript clients.
 
-[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Website](https://QidarSarhan.github.io/schemaproof/) · [Arabic site](https://QidarSarhan.github.io/schemaproof/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/schemaproof)](https://skills.sh/QidarSarhan/schemaproof)
 
 ![SchemaProof at a glance](docs/at-a-glance.svg)
 

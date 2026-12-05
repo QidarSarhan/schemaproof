@@ -2,7 +2,7 @@
 
 **فاحص للتغييرات الكاسرة في مواصفات OpenAPI، ينفذه وكيل البرمجة قبل الإصدار.** يقارن العقد القديم بالجديد، ويبلغ عن كسر محتمل، ويسرد مواضع المطابقات النصية للحقول التي تغيّرت في عملاء Flutter (Dart) وTypeScript/JavaScript.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/schemaproof/) · [الموقع بالعربية](https://QidarSarhan.github.io/schemaproof/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/schemaproof)](https://skills.sh/QidarSarhan/schemaproof)
 
 ![SchemaProof بنظرة سريعة](docs/at-a-glance.svg)
 
