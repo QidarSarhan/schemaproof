@@ -47,7 +47,7 @@ button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;box-sha
 .scanlines{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--scan) 2px,var(--scan) 4px);opacity:.6;z-index:9999}
 @media (prefers-reduced-motion:reduce){.scanlines{display:none}}
 </style>
-</head>
+<!--mkf--><link rel="stylesheet" href="../mkf/features.css"><!--/mkf--></head>
 <body>
 <div class="scanlines" aria-hidden="true"></div>
 <main>
@@ -846,5 +846,5 @@ reset();hud();requestAnimationFrame(loop);
 window.__LW={act:actMark,start:start,state:()=>({score:S.score,streak:S.streak,round:S.round,time:roundTimer,gameOver:!!gameOverData})};
 })();
 </script>
-</body>
+<!--mkf--><script type="application/json" id="mkf-config">{"product": "SchemaProof", "lang": "en", "flavour": "ticker", "repo": "QidarSarhan/schemaproof", "stars": 2, "forks": 0, "showCounts": false, "marquee": [], "links": {}, "typewriter": {"enabled": false, "selector": "h1"}, "labels": {"copy": "Copy", "copied": "Copied", "stars": "stars", "forks": "forks", "rss": "Releases feed", "github": "GitHub"}}</script><script defer src="../mkf/features.js"></script><!--/mkf--></body>
 </html>
