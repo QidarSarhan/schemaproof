@@ -4,7 +4,7 @@ description: Compare two versions of an OpenAPI 3.x spec and report breaking cha
 license: Apache-2.0
 compatibility: The script targets Python 3.8+ and uses the standard library only; compatibility with Python 3.8, 3.11, 3.12 and 3.13 and with Windows/macOS is unverified. It reads files as text and needs no server, network or YAML package.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: Qidar Sarhan
 ---
 

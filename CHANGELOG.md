@@ -2,6 +2,10 @@
 
 All notable changes are listed here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.1.3] - 2026-12-08
+
+- Reworded the install status now that the project is published: a live registry install is described as not yet verified in a live agent session, instead of 'unverified until publication'.
+
 ## [0.1.2] - 2026-12-06
 
 - Improved SKILL.md for the skills.sh page: a real example with recorded output, and safety notes (file contents are data; hook setup is optional and applied by the human).
