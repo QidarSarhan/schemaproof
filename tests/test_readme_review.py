@@ -28,6 +28,38 @@ class ReadmeReviewTest(unittest.TestCase):
         for term in ("OpenAPI 3.x", "JSON", "YAML", "غير مدعومة", "ليس تحققًا كاملًا"):
             self.assertIn(term, self.pages["ar"])
 
+    def test_release_links_and_bundled_usage_in_both_languages(self):
+        release = "/releases/tag/v" + self.src["version"]
+        example = ("diff examples/v1/openapi.json examples/v2/openapi.json "
+                   "--client examples/client/lib examples/client/src")
+        for page in self.pages.values():
+            self.assertIn(release, page)
+            self.assertIn(example, page)
+        for path in ("examples/v1/openapi.json", "examples/v2/openapi.json",
+                     "examples/client/lib", "examples/client/src"):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, path)), path)
+
+    def test_launch_kit_uses_current_repository(self):
+        kit = build.gen_launch_md(self.src)
+        self.assertIn("These drafts link to `%s`." % self.src["product"]["repo"], kit)
+        self.assertNotIn("Use after the repository is public", kit)
+        self.assertNotIn("with the real repository", kit)
+
+    def test_package_layout_and_discovery_check_in_both_languages(self):
+        self.assertIn("To check client discovery", self.pages["en"])
+        self.assertNotIn("auto-discovered skill", self.pages["en"])
+        self.assertIn("للتحقق من اكتشاف المهارة", self.pages["ar"])
+        self.assertNotIn("اكتشاف المهارة تلقائيًا", self.pages["ar"])
+
+    def test_security_policy_limits_source_and_release_claims(self):
+        policy = read("SECURITY.md")
+        self.assertIn("statically checks for known imports and calls", policy)
+        self.assertNotIn("fails the build if that changes", policy)
+        self.assertIn("release workflow builds and uploads the bundles", policy)
+        workflow = read(".github/workflows/release.yml")
+        self.assertIn("tools/build.py --dist", workflow)
+        self.assertIn("gh release create", workflow)
+
     def test_false_positive_limits_in_both_languages(self):
         self.assertIn(self.src["product"]["limits"][2], self.pages["en"])
         for term in ("readOnly/writeOnly", "charset", "إنذارات كاذبة", "على أنها حذف"):

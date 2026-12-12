@@ -3,15 +3,72 @@ import copy
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'skills/schemaproof/scripts/schemaproof.py'
 SPEC = importlib.util.spec_from_file_location('schemaproof', str(SCRIPT))
 ss = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ss)
+
+
+class InputBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.spec = self.root / 'spec.json'
+        self.spec.write_bytes(b'{"openapi": "3.0.3", "paths": {}}')
+        self.client = self.root / 'client'
+        self.client.mkdir()
+
+    def assert_input_error(self, message):
+        stderr = io.StringIO()
+        stdout = io.StringIO()
+        with redirect_stderr(stderr), redirect_stdout(stdout):
+            result = ss.main(['diff', str(self.spec), str(self.spec), '--client',
+                              str(self.client), '--fail-on', 'never'])
+        self.assertEqual(result, 2)
+        self.assertIn(message, stderr.getvalue())
+        self.assertEqual(stdout.getvalue(), '')
+
+    def test_oversized_spec_exits_with_input_error(self):
+        with self.spec.open('ab') as stream:
+            stream.truncate(ss.MAX_SPEC_BYTES + 1)
+        self.assert_input_error('spec.json: exceeds the 20 MiB size limit')
+
+    def test_oversized_client_exits_with_input_error(self):
+        with (self.client / 'model.ts').open('wb') as stream:
+            stream.truncate(ss.MAX_CLIENT_BYTES + 1)
+        self.assert_input_error('model.ts: exceeds the 1 MiB size limit')
+
+    def test_read_is_bounded_even_when_size_metadata_is_stale(self):
+        data = (self.client / 'model.ts')
+        data.write_bytes(b'abcd')
+        stale = mock.Mock(st_mode=os.stat(data).st_mode, st_size=3,
+                          st_ino=os.stat(data).st_ino, st_dev=os.stat(data).st_dev)
+        with mock.patch.object(ss.os, 'fstat', return_value=stale):
+            with self.assertRaisesRegex(ValueError, 'size limit'):
+                ss.read_input(data, 3)
+            self.assertEqual(ss.read_input(data, 4), b'abcd')
+
+    def test_client_symlink_outside_scan_root_is_rejected(self):
+        outside = self.root / 'outside.ts'
+        outside.write_text('interface Order { id: string }', encoding='utf-8')
+        try:
+            (self.client / 'model.ts').symlink_to(outside)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('symlink creation unavailable: {}'.format(error))
+        self.assert_input_error('model.ts: resolves outside client directory')
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'requires FIFO support')
+    def test_nonregular_client_file_is_rejected(self):
+        os.mkfifo(self.client / 'pipe.ts')
+        self.assert_input_error('pipe.ts: expected a regular file')
 
 
 def document():
@@ -237,14 +294,13 @@ flow: {key: value, quoted: 'it''s fine'}
             self.assertEqual(run([])[0], 1)  # a response that may now be null breaks null-safe clients
             self.assertEqual(run(['--fail-on', 'never'])[0], 0)
 
-    def test_client_trace_high_low_comments_and_huge(self):
+    def test_client_trace_high_low_and_comments(self):
         del self.model(self.new)['properties']['order_id']
         report = ss.compare(self.old, self.new)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'order.dart').write_text("class OrderModel {\n final String order_id;\n x = json['order_id'];\n x.order_id; // comment\n // json['order_id']\n}\n", encoding='utf-8')
             (root / 'other.ts').write_text("const x = {'order_id': 'x'};\nx.order_id;\n", encoding='utf-8')
-            (root / 'huge.ts').write_text("'order_id'\n" + 'x' * (1024 * 1024), encoding='utf-8')
             (root / 'node_modules').mkdir()
             (root / 'node_modules' / 'skip.js').write_text("'order_id'", encoding='utf-8')
             ss.trace_clients(report, [directory])

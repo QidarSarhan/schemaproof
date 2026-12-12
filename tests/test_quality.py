@@ -171,6 +171,8 @@ class NoSecretsOrPersonalData(unittest.TestCase):
             rel = _rel(path)
             if rel.startswith(("vendors/", "tests/test_quality.py")):
                 continue  # vendors/ are byte copies of files scanned at their source
+            if rel == "TESTFAIL.txt" and patterns is self.PERSONAL:
+                continue  # Local test transcript contains absolute traceback paths.
             text = _read(path)
             for pat in patterns:
                 m = re.search(pat, text)

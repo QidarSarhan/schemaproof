@@ -149,7 +149,7 @@ Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-
 
 ### Agent Plugins 1.0 layout
 
-The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/schemaproof/SKILL.md`. It ships no MCP servers or `mcp.json`. CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it.
+The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout, with `plugin.json` at the root and the skill at `skills/schemaproof/SKILL.md`. It ships no MCP servers or `mcp.json`. CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it.
 
 <!-- install:end -->
 

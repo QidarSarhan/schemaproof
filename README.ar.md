@@ -153,7 +153,7 @@ Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-
 
 ### تخطيط Agent Plugins 1.0
 
-تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org): ملف `plugin.json` في الجذر، واكتشاف المهارة تلقائيًا من `skills/schemaproof/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها.
+تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org)، وفيها ملف `plugin.json` في الجذر وملف المهارة في `skills/schemaproof/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها.
 
 <!-- install:end -->
 

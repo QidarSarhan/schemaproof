@@ -10,14 +10,13 @@ Only the latest release is supported.
 ## What this skill does and does not do
 
 - The scripts under `skills/@@NAME@@/scripts/` use only the Python standard library.
-- They make no network calls, start no processes and run no dynamic code (`eval`, `exec`, `subprocess`).
-  `tests/test_quality.py` fails the build if that changes.
-- They write files only to paths you pass on the command line.
+- `tests/test_quality.py` statically checks for known imports and calls associated with network access, process execution and dynamic code.
+- The CLI reads local inputs and writes reports to standard output.
 - A skill is instructions plus scripts that your agent follows. Read `SKILL.md` before installing any skill, ours included.
 
 ## Verifying a download
 
-Every release carries a `SHA256SUMS` file. After downloading, compare:
+The release workflow builds and uploads the bundles and their `SHA256SUMS` file. Use the checksum file to verify the downloaded bundles.
 
 ```bash
 sha256sum -c SHA256SUMS            # Linux

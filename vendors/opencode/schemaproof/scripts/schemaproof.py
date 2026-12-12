@@ -5,6 +5,7 @@ import difflib
 import json
 import os
 import re
+import stat
 import sys
 
 
@@ -258,13 +259,44 @@ def _no_duplicates(pairs):
 
 
 MAX_SPEC_BYTES = 20 * 1024 * 1024
+MAX_CLIENT_BYTES = 1024 * 1024
+
+
+def resolve_input(path, directory):
+    target = os.path.realpath(path)
+    if directory is not None:
+        try:
+            inside = os.path.commonpath((directory, target)) == directory
+        except ValueError:  # Different drives on Windows.
+            inside = False
+        if not inside:
+            raise ValueError('{}: resolves outside client directory {}'.format(path, directory))
+    return target
+
+
+def read_input(path, limit, directory=None):
+    target = resolve_input(path, directory)
+    expected = os.stat(target)
+    if not stat.S_ISREG(expected.st_mode):
+        raise ValueError('{}: expected a regular file'.format(path))
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0)
+    flags |= getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_NOFOLLOW', 0)
+    fd = os.open(target, flags)
+    with os.fdopen(fd, 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(opened.st_mode) or not os.path.samestat(expected, opened)
+                or resolve_input(path, directory) != target):
+            raise ValueError('{}: file changed while opening'.format(path))
+        if opened.st_size > limit:
+            raise ValueError('{}: exceeds the {} MiB size limit'.format(path, limit // (1024 * 1024)))
+        data = stream.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError('{}: exceeds the {} MiB size limit'.format(path, limit // (1024 * 1024)))
+    return data
 
 
 def load_document(path):
-    if os.path.getsize(path) > MAX_SPEC_BYTES:
-        raise ValueError('{}: larger than {} MB; bundle or trim the spec'.format(path, MAX_SPEC_BYTES // (1024 * 1024)))
-    with open(path, encoding='utf-8-sig') as stream:
-        source = stream.read()
+    source = read_input(path, MAX_SPEC_BYTES).decode('utf-8-sig')
     extension = os.path.splitext(path)[1].lower()
     value = json.loads(source, object_pairs_hook=_no_duplicates) if extension == '.json' or (extension not in ('.yaml', '.yml') and source.lstrip().startswith('{')) else load_yaml(source)
     if not isinstance(value, dict) or not str(value.get('openapi', '')).startswith('3.'):
@@ -702,22 +734,19 @@ def trace_clients(report, directories):
     for finding in eligible:
         finding['clients'] = []
         finding['clients_more'] = 0
-    skipped = 0
     hits = {}
     for directory in directories:
         if not os.path.isdir(directory):
             raise ValueError('client directory does not exist: ' + directory)
-        for root, dirs, files in os.walk(directory):
+        scan_root = os.path.realpath(directory)
+        for root, dirs, files in os.walk(scan_root):
+            resolve_input(root, scan_root)
             dirs[:] = sorted(d for d in dirs if d not in ('node_modules', '.dart_tool', 'build', 'dist', '.git'))
             for filename in sorted(files):
                 if os.path.splitext(filename)[1] not in ('.dart', '.ts', '.tsx', '.js'):
                     continue
                 path = os.path.join(root, filename)
-                if os.path.getsize(path) > 1024 * 1024:
-                    skipped += 1
-                    continue
-                with open(path, encoding='utf-8', errors='replace') as stream:
-                    text = stream.read()
+                text = read_input(path, MAX_CLIENT_BYTES, scan_root).decode('utf-8', errors='replace')
                 # Block comments are blanked but keep their line breaks so line numbers stay true.
                 text = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
                 lines = [strip_line_comment(line) for line in text.splitlines()]
@@ -727,7 +756,7 @@ def trace_clients(report, directories):
                     if found:
                         current = found[-1]
                     owners.append(current)
-                generated = filename.endswith(('.g.dart', '.freezed.dart', '.gr.dart')) or '.generated.' in filename or 'generated' in os.path.relpath(path, directory).replace('\\', '/').split('/')[:-1]
+                generated = filename.endswith(('.g.dart', '.freezed.dart', '.gr.dart')) or '.generated.' in filename or 'generated' in os.path.relpath(path, scan_root).replace('\\', '/').split('/')[:-1]
                 for finding in eligible:
                     field = finding['field']
                     wanted = model_name(finding['schema_name']) if finding['schema_name'] else None
@@ -750,15 +779,13 @@ def trace_clients(report, directories):
                                 reason = 'member access .' + found.group(1) if found else None
                         if reason:
                             hits.setdefault(id(finding), (finding, []))[1].append(dict(
-                                path=os.path.relpath(path, directory).replace('\\', '/'), line=number,
+                                path=os.path.relpath(path, scan_root).replace('\\', '/'), line=number,
                                 confidence='high' if high else 'low', message=reason + (' (generated file)' if generated else ''),
                                 generated=generated))
     for finding, found in hits.values():
         found.sort(key=lambda h: (h['generated'], h['path'], h['line']))
         finding['clients'] = [{k: v for k, v in h.items() if k != 'generated'} for h in found[:50]]
         finding['clients_more'] = max(0, len(found) - 50)
-    if skipped:
-        report.setdefault('notes', []).append('{} client file(s) over 1 MiB were not read'.format(skipped))
 
 
 def counts(report):

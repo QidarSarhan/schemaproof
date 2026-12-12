@@ -789,7 +789,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+These drafts link to `%(repo)s`. Every number below comes from `product.json`.
 
 ## One-line tagline
 
@@ -922,9 +922,9 @@ def gen_install_block(src, lang="en"):
         lines += ["", "</div>"]
     lines += ["", "### تخطيط Agent Plugins 1.0" if lang == "ar" else "### Agent Plugins 1.0 layout", ""]
     if lang == "ar":
-        lines += ["تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org): ملف `plugin.json` في الجذر، واكتشاف المهارة تلقائيًا من `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها." % n]
+        lines += ["تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org)، وفيها ملف `plugin.json` في الجذر وملف المهارة في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها." % n]
     else:
-        lines += ["The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/%s/SKILL.md`. It ships no MCP servers or `mcp.json`. CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it." % n]
+        lines += ["The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout, with `plugin.json` at the root and the skill at `skills/%s/SKILL.md`. It ships no MCP servers or `mcp.json`. CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it." % n]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 

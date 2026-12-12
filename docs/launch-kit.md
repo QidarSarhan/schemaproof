@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/schemaproof` with the real repository first. Every number below comes from `product.json`.
+These drafts link to `QidarSarhan/schemaproof`. Every number below comes from `product.json`.
 
 ## One-line tagline
 
