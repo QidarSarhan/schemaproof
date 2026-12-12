@@ -2,7 +2,7 @@
 name: schemaproof
 description: Compare two versions of an OpenAPI 3.x spec and report breaking changes, then list text matches for changed fields in Flutter (Dart) and TypeScript/JavaScript clients. Use when changing an API, reviewing an OpenAPI diff, or before releasing a backend change that mobile or web clients depend on. قارن ملف OpenAPI الجديد بالقديم، وراجع التغييرات اللي ممكن تكسر API، وحدد أسطر Dart وTypeScript اللي تحتاج مراجعة قبل الإصدار. Not for migration lock reviews, architecture planning, local secret masking, MENA payment flows, or spreadsheet conversion.
 license: Apache-2.0
-compatibility: The script targets Python 3.8+ and uses the standard library only; compatibility with Python 3.8, 3.11, 3.12 and 3.13 and with Windows/macOS is unverified. It reads files as text and needs no server, network or YAML package.
+compatibility: Targets Python 3.8+ and uses only the standard library. CI configures Python 3.8, 3.10 and 3.13 across its runner matrix. Run the example below on your interpreter.
 metadata:
   version: "0.1.3"
   author: Qidar Sarhan

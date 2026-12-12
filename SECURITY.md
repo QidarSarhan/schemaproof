@@ -2,9 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Use GitHub's private reporting: open the **Security** tab of
-https://github.com/QidarSarhan/schemaproof and choose **Report a vulnerability**. Include the tool you used (Claude Code, Codex,
-Gemini CLI, OpenCode, Copilot, ...), your operating system and Python version, and the smallest input that shows the problem.
+Use [GitHub private vulnerability reporting](https://github.com/QidarSarhan/schemaproof/security/advisories/new). Include your client, operating system, Python version and a minimal synthetic example.
 
 We aim to acknowledge a report within 7 days and to publish a fix and a note in `CHANGELOG.md` for confirmed issues.
 Only the latest release is supported.

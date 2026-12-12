@@ -2,6 +2,8 @@
 
 **فاحص للتغييرات الكاسرة في مواصفات OpenAPI، ينفذه وكيل البرمجة قبل الإصدار.** يقارن العقد القديم بالجديد، ويبلغ عن كسر محتمل، ويسرد مواضع المطابقات النصية للحقول التي تغيّرت في عملاء Flutter (Dart) وTypeScript/JavaScript.
 
+**الحالة** · [v0.1.3 — إصدار عام](https://github.com/QidarSarhan/schemaproof/releases/tag/v0.1.3)
+
 [English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/schemaproof/) · [الموقع بالعربية](https://QidarSarhan.github.io/schemaproof/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/schemaproof)](https://skills.sh/QidarSarhan/schemaproof)
 
 ![SchemaProof بنظرة سريعة](docs/at-a-glance.svg)
@@ -79,12 +81,23 @@ schemaproof: 5 breaking, 0 warnings, 0 info
 
 `[CRITICAL]` تعني أن اسم الصنف أو الواجهة في آخر تصريح يبدو مطابقًا لاسم النموذج؛ وقد تقع المطابقة خارج نطاق ذلك التصريح. و`[POSSIBLE]` تعني أن اسم الحقل وحده هو المطابق. في الحالتين، المطابقة نصية ولا تُعدّ إثباتًا. الإضافات تظهر كمعلومات فقط.
 
+## التحقق
+
+هذه الفحوص مهيأة في CI. راجع نتيجة التشغيل الخاصة بالنسخة التي تستخدمها.
+
+| الفحص | الأمر | الأنظمة وإصدارات Python |
+|---|---|---|
+| الاختبارات وفحص البناء | `python -I -W error -m unittest discover -s tests` و`python -I tools/build.py --check` | Ubuntu وWindows 3.8, 3.10, 3.13، وmacOS 3.10, 3.13 |
+| بنية المهارة وحزمة التوزيع | `agentskills validate skills/schemaproof` و`python -I tools/build.py --dist` | Ubuntu 3.12 |
+
+[CI](https://github.com/QidarSarhan/schemaproof/actions/workflows/ci.yml) · `https://github.com/QidarSarhan/schemaproof/actions/runs/<run-id>`
+
 ## البدء السريع
 
-عند توفر Python 3.8+ (الإصدار المستهدف؛ التوافق مع 3.8 غير متحقق منه؛ والتوافق مع 3.11 و3.12 و3.13 ومع Windows/macOS غير متحقق منه أيضًا وفق [ملاحظة توافق المهارة](skills/schemaproof/SKILL.md))، نفّذ هذا الأمر الذي لا يحتاج إلى إعداد من المجلد `skills/schemaproof/`، وهو منقول حرفيًا من `SKILL.md`:
+من جذر المستودع، شغّل مثال شرح القاعدة باستخدام Python 3.8 أو أحدث. يبيّن جدول CI أعلاه إصدارات Python والأنظمة المهيأة للفحص.
 
 ```sh
-python3 -I scripts/schemaproof.py explain SS-09
+python -I skills/schemaproof/scripts/schemaproof.py explain SS-09
 ```
 
 سيظهر شرح القاعدة، ويتضمن نص الإصلاح التالي من `docs/demo/schemaproof-output.txt`، ومعناه الإبقاء على اسمي الحقل حتى ينتقل العملاء:
@@ -93,7 +106,7 @@ python3 -I scripts/schemaproof.py explain SS-09
 
 ## معلومات الإطلاق
 
-حالة المراجعة: إصدار مرشح غير منشور؛ التثبيت والاكتشاف غير متحققين. ترد القصة المصححة ودرجات شدّة القواعد والفجوات المعروفة في `product.json` و[الحدود](skills/schemaproof/references/limits.md).
+راجع [الحدود](skills/schemaproof/references/limits.md) لمعرفة تغطية القواعد ودرجات شدّة القواعد.
 
 ### المعرّفات
 
@@ -105,24 +118,7 @@ python3 -I scripts/schemaproof.py explain SS-09
 
 معرّف المستودع من `repo` في `product.json`؛ واسم المهارة ومعرّف الإضافة من `name` فيه.
 
-**ثبّت من القنوات الرسمية فقط.** استخدم المستودع ذي المعرّف `QidarSarhan/schemaproof` وملفات إصداراته عند نشرها. هذا أول إصدار عام.
-
-### التحقق من الأدوات
-
-الحالة مستندة إلى [vendors/README.md](vendors/README.md) و[سجل التغييرات](CHANGELOG.md)؛ وراجع [الحدود](skills/schemaproof/references/limits.md) لفجوات التغطية. الفحص المحلي وفق الوثائق لا يثبت النشر أو اكتشاف التثبيت.
-
-| الأداة | ما اختُبر وما لم يُختبر |
-|---|---|
-| Claude Code | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| OpenAI Codex | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| Gemini CLI | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| OpenCode | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| GitHub Copilot | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| skills CLI (skills.sh) | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| Claude.ai | لم تُختبر؛ وثائق المورّد فقط. |
-| ChatGPT | لم تُختبر؛ وثائق المورّد فقط. |
-| Gemini (web and app, Gems) | لم تُختبر؛ وثائق المورّد فقط. |
-| Google Antigravity | لم تُختبر؛ وثائق المورّد فقط. |
+**مصدر التثبيت** · [QidarSarhan/schemaproof](https://github.com/QidarSarhan/schemaproof/releases).
 
 ## مقارنة صادقة
 
@@ -143,6 +139,7 @@ python3 -I scripts/schemaproof.py explain SS-09
 | Claude.ai | upload `schemaproof-skill.zip` as a custom skill |
 | OpenAI Codex (CLI, IDE, app) | unzip `schemaproof-skill.zip` into `.agents/skills/` or `~/.agents/skills/` |
 | Gemini CLI | `gemini extensions install https://github.com/QidarSarhan/schemaproof`, or unzip the skill into `.gemini/skills/` |
+| Cursor | copy `skills/schemaproof/` to `.cursor/skills/schemaproof/` |
 | OpenCode | unzip `schemaproof-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `schemaproof-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/schemaproof/` or `~/.gemini/config/skills/schemaproof/` |
@@ -150,13 +147,13 @@ python3 -I scripts/schemaproof.py explain SS-09
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/schemaproof/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
+Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. 
 
 </div>
 
 ### تخطيط Agent Plugins 1.0
 
-تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org): ملف `plugin.json` في الجذر، واكتشاف المهارة تلقائيًا من `skills/schemaproof/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. التثبيت الفعلي في العملاء غير متحقق منه.
+تتبع الحزمة تخطيط [Agent Plugins 1.0.0](https://agent-plugins.org): ملف `plugin.json` في الجذر، واكتشاف المهارة تلقائيًا من `skills/schemaproof/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها.
 
 <!-- install:end -->
 
@@ -164,7 +161,13 @@ Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-
 
 الحدود: يدعم OpenAPI 3.x فقط بصيغة JSON أو مجموعة فرعية من YAML؛ ويرفض القارئ تراكيب YAML المعروفة بأنها غير مدعومة. هذا ليس تحققًا كاملًا من OpenAPI. يُتجاهل اتجاه readOnly/writeOnly، مما قد ينتج عنه إنذارات كاذبة؛ وقد تُبلَّغ تغييرات charset في نوع الوسائط على أنها حذف. تُصدر الأداة الآن تحذيرات مراجعة SS-90 بشأن معاملات الطلب المحذوفة أو المنقولة، والتغييرات في رؤوس الاستجابات لرموز الحالة التي تجري مقارنتها، ومتطلبات الأمان الفعلية، وcallbacks وwebhooks. هذه ليست فحوص توافق دلالية؛ وحمولات callback/webhook المُشار إليها لا تُوسَّع. تبقى servers وoperationId وdiscriminator بلا فحص. التشغيل النظيف لا يثبت التوافق؛ راجع [الحدود الكاملة](skills/schemaproof/references/limits.md).
 
-`python3 -I skills/schemaproof/scripts/schemaproof.py diff old.yaml new.yaml --client app/lib web/src`. أضف `--format markdown` لتعليق على pull request، و`--fail-on warn` لصرامة أكبر، و`--ignore SS-11` لتجاهل قاعدة قبلتها.
+شغّل المقارنة المرفقة من جذر المستودع:
+
+```sh
+python -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client/lib examples/client/src
+```
+
+استبدل مسارات المثال بمسارات ملفاتك لمقارنة عقد آخر. أضف `--format markdown` لتعليق على pull request، و`--fail-on warn` لصرامة أكبر، و`--ignore SS-11` لتجاهل قاعدة قبلتها.
 
 ## إلى أين نتجه
 

@@ -5,13 +5,13 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 
 | Tool | Folder | Checked |
 |---|---|---|
-| Claude.ai (web, desktop, mobile) | `claude/` | vendor docs only |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | Local build and layout checks only; live installation unverified. |
-| ChatGPT (web, desktop, mobile) | `chatgpt/` | vendor docs only |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Local build and layout checks only; live installation unverified. |
-| Gemini (web and app, Gems) | `gemini/` | vendor docs only |
-| Gemini CLI | `gemini-cli/` | Local build and layout checks only; live installation unverified. |
-| OpenCode | `opencode/` | Local build and layout checks only; live installation unverified. |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Local build and layout checks only; live installation unverified. |
-| skills CLI (skills.sh) | `skills-cli/` | Local build and layout checks only; live installation unverified. |
-| Google Antigravity (IDE, app, CLI) | `antigravity/` | vendor docs only |
+| Claude.ai (web, desktop, mobile) | `claude/` | Client check in install guide |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | Build checks cover package layout. See the install guide for the client check. |
+| ChatGPT (web, desktop, mobile) | `chatgpt/` | Client check in install guide |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Build checks cover package layout. See the install guide for the client check. |
+| Gemini (web and app, Gems) | `gemini/` | Client check in install guide |
+| Gemini CLI | `gemini-cli/` | Build checks cover package layout. See the install guide for the client check. |
+| OpenCode | `opencode/` | Build checks cover package layout. See the install guide for the client check. |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Build checks cover package layout. See the install guide for the client check. |
+| skills CLI (skills.sh) | `skills-cli/` | Build checks cover package layout. See the install guide for the client check. |
+| Google Antigravity (IDE, app, CLI) | `antigravity/` | Client check in install guide |

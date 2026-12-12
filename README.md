@@ -2,6 +2,8 @@
 
 **A breaking-change check for OpenAPI specs, run by your coding agent before the release.** It compares the old and new contract, reports potential breaks, and lists text matches for changed fields in Flutter (Dart) and TypeScript/JavaScript clients.
 
+**Status** · [v0.1.3 — public release](https://github.com/QidarSarhan/schemaproof/releases/tag/v0.1.3)
+
 [العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Website](https://QidarSarhan.github.io/schemaproof/) · [Arabic site](https://QidarSarhan.github.io/schemaproof/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/schemaproof)](https://skills.sh/QidarSarhan/schemaproof)
 
 ![SchemaProof at a glance](docs/at-a-glance.svg)
@@ -79,12 +81,23 @@ schemaproof: 5 breaking, 0 warnings, 0 info
 
 `[CRITICAL]` means the last class or interface declaration looks like the model; the match can be outside its scope. `[POSSIBLE]` means only the field name matched. Both are text matches, not proof. Additions are reported as info.
 
+## Verified
+
+CI is configured to run these checks. See the run for your revision for results.
+
+| Check | Command | Platforms and Python versions |
+|---|---|---|
+| Tests and build check | `python -I -W error -m unittest discover -s tests` and `python -I tools/build.py --check` | Ubuntu and Windows 3.8, 3.10, 3.13; macOS 3.10, 3.13 |
+| Skill layout and distribution bundle | `agentskills validate skills/schemaproof` and `python -I tools/build.py --dist` | Ubuntu 3.12 |
+
+[CI](https://github.com/QidarSarhan/schemaproof/actions/workflows/ci.yml) · `https://github.com/QidarSarhan/schemaproof/actions/runs/<run-id>`
+
 ## Quick start
 
-With Python 3.8+ available (target version; 3.8 compatibility is unverified; compatibility with 3.11, 3.12 and 3.13 and with Windows/macOS is also unverified in the [skill compatibility note](skills/schemaproof/SKILL.md)), run this zero-config command from `skills/schemaproof/`, copied exactly from its `SKILL.md`:
+From the repository root with Python 3.8 or newer, run the bundled rule explanation. See the CI matrix above for the configured Python and OS combinations.
 
 ```sh
-python3 -I scripts/schemaproof.py explain SS-09
+python -I skills/schemaproof/scripts/schemaproof.py explain SS-09
 ```
 
 Expect the rule explanation, including this fix text from `docs/demo/schemaproof-output.txt`:
@@ -93,7 +106,7 @@ Expect the rule explanation, including this fix text from `docs/demo/schemaproof
 
 ## Launch information
 
-Review status: unpublished candidate; installation/discovery is unverified. Corrected story, rule severities and known gaps are in product.json and [limits](skills/schemaproof/references/limits.md).
+See [limits](skills/schemaproof/references/limits.md) for rule coverage and severity.
 
 ### Identifiers
 
@@ -105,24 +118,7 @@ Review status: unpublished candidate; installation/discovery is unverified. Corr
 
 The repo is `product.json`'s `repo`; the skill name and plugin id use its `name`.
 
-**Install only from official channels.** Use the repository identified as `QidarSarhan/schemaproof` and its release artifacts when published. This is the first public release.
-
-### Tool verification
-
-Status follows [vendors/README.md](vendors/README.md) and [CHANGELOG.md](CHANGELOG.md); see the [limits](skills/schemaproof/references/limits.md) for coverage gaps. Local documentation checks do not verify publication or install discovery.
-
-| Tool | Tested vs untested |
-|---|---|
-| Claude Code | Local build and layout checks only; live installation unverified. |
-| OpenAI Codex | Local build and layout checks only; live installation unverified. |
-| Gemini CLI | Local build and layout checks only; live installation unverified. |
-| OpenCode | Local build and layout checks only; live installation unverified. |
-| GitHub Copilot | Local build and layout checks only; live installation unverified. |
-| skills CLI (skills.sh) | Local build and layout checks only; live installation unverified. |
-| Claude.ai | Untested; vendor docs only. |
-| ChatGPT | Untested; vendor docs only. |
-| Gemini (web and app, Gems) | Untested; vendor docs only. |
-| Google Antigravity | Untested; vendor docs only. |
+**Install source** · [QidarSarhan/schemaproof](https://github.com/QidarSarhan/schemaproof/releases).
 
 ## How it compares
 
@@ -141,6 +137,7 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | Claude.ai | upload `schemaproof-skill.zip` as a custom skill |
 | OpenAI Codex (CLI, IDE, app) | unzip `schemaproof-skill.zip` into `.agents/skills/` or `~/.agents/skills/` |
 | Gemini CLI | `gemini extensions install https://github.com/QidarSarhan/schemaproof`, or unzip the skill into `.gemini/skills/` |
+| Cursor | copy `skills/schemaproof/` to `.cursor/skills/schemaproof/` |
 | OpenCode | unzip `schemaproof-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `schemaproof-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/schemaproof/` or `~/.gemini/config/skills/schemaproof/` |
@@ -148,11 +145,11 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/schemaproof/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
+Bundles (`schemaproof-skill.zip`, `schemaproof-claude-plugin.zip`, `schemaproof-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. 
 
 ### Agent Plugins 1.0 layout
 
-The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/schemaproof/SKILL.md`. It ships no MCP servers or `mcp.json`. Live client installation is unverified.
+The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/schemaproof/SKILL.md`. It ships no MCP servers or `mcp.json`. CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it.
 
 <!-- install:end -->
 
@@ -160,7 +157,13 @@ The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout:
 
 Limits: OpenAPI 3.x only, as JSON or a YAML subset; the reader rejects known unsupported YAML constructs. This is not full OpenAPI validation. readOnly/writeOnly direction is ignored and can cause false positives; media-type charset changes can also be reported as removal. Removed or relocated request parameters, changes to response headers on compared statuses, effective security requirements, callbacks and webhooks now produce SS-90 review warnings. These are not semantic compatibility checks; referenced callback/webhook payloads are not expanded. Servers, operationId and discriminator remain unchecked. A clean run does not prove compatibility; see the [full limits](skills/schemaproof/references/limits.md).
 
-`python3 -I skills/schemaproof/scripts/schemaproof.py diff old.yaml new.yaml --client app/lib web/src`. Add `--format markdown` for a pull request comment, `--fail-on warn` to be stricter, or `--ignore SS-11` to skip a rule you accept.
+Run the bundled comparison from the repository root:
+
+```sh
+python -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client/lib examples/client/src
+```
+
+Replace the sample paths with your own to compare another contract. Add `--format markdown` for a pull request comment, `--fail-on warn` to be stricter, or `--ignore SS-11` to skip a rule you accept.
 
 ## Where it is going
 

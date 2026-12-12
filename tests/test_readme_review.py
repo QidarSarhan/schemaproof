@@ -44,12 +44,12 @@ class ReadmeReviewTest(unittest.TestCase):
         for page in self.pages.values():
             self.assertNotIn("deprecat", page.lower())
 
-    def test_python_target_and_verification_caveat(self):
+    def test_python_target_and_configured_coverage(self):
         for page in self.pages.values():
-            for term in ("Python 3.8+", "3.11", "3.12", "3.13", "skills/schemaproof/SKILL.md"):
+            for term in ("3.8", "3.10", "3.12", "3.13", "actions/workflows/ci.yml"):
                 self.assertIn(term, page)
-        self.assertIn("3.8 compatibility is unverified", self.pages["en"])
-        self.assertIn("التوافق مع 3.8 غير متحقق منه", self.pages["ar"])
+        self.assertIn("From the repository root with Python 3.8 or newer", self.pages["en"])
+        self.assertIn("باستخدام Python 3.8 أو أحدث", self.pages["ar"])
 
     def test_arabic_severity_translation(self):
         self.assertIn("درجات شدّة القواعد", self.pages["ar"])
@@ -64,8 +64,8 @@ class ReadmeReviewTest(unittest.TestCase):
             self.assertIn(fix, page)
 
     def test_value_precedes_status_under_launch(self):
-        for lang, heading, status in (("en", "## Launch information", "Review status:"),
-                                      ("ar", "## معلومات الإطلاق", "حالة المراجعة:")):
+        for lang, heading, status in (("en", "## Launch information", "See [limits]"),
+                                      ("ar", "## معلومات الإطلاق", "راجع [الحدود]")):
             page = self.pages[lang]
             self.assertTrue(page.split("\n\n")[1].startswith("**"))
             self.assertGreater(page.index(status), page.index(heading))

@@ -14,13 +14,13 @@ import schemaproof
 
 
 class ClaimsReviewTest(unittest.TestCase):
-    def test_version_claims_are_unverified_in_sources(self):
+    def test_version_claims_describe_configured_coverage(self):
         skill = (ROOT / 'skills/schemaproof/SKILL.md').read_text(encoding='utf-8')
         en = (ROOT / 'docs/README.en.md.in').read_text(encoding='utf-8')
         ar = (ROOT / 'docs/README.ar.md.in').read_text(encoding='utf-8')
-        self.assertIn('compatibility with Python 3.8, 3.11, 3.12 and 3.13 and with Windows/macOS is unverified', skill)
-        self.assertIn('compatibility with 3.11, 3.12 and 3.13 and with Windows/macOS is also unverified', en)
-        self.assertIn('والتوافق مع 3.11 و3.12 و3.13 ومع Windows/macOS غير متحقق منه', ar)
+        self.assertIn('CI configures Python 3.8, 3.10 and 3.13', skill)
+        self.assertIn('From the repository root with Python 3.8 or newer', en)
+        self.assertIn('باستخدام Python 3.8 أو أحدث', ar)
         self.assertNotIn('records tests on', skill)
         self.assertNotIn('records testing on', en)
         self.assertNotIn('الاختبار على', ar)
