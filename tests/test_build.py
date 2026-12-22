@@ -1,5 +1,6 @@
 """Adapter and packaging tests. Shared verbatim across OmniMesh skill repos."""
 import hashlib
+from pathlib import Path
 import json
 import os
 import re
@@ -128,6 +129,28 @@ class VendorFoldersTest(unittest.TestCase):
             self.assertRegex(text, r"(?m)^1\. ", tool)
             self.assertIn("Status:", text, tool)
         self.assertIn("| Tool | Folder | Checked |", _read("vendors/README.md"))
+
+    def test_install_guide_source_paths_exist(self):
+        guides = sorted((Path(REPO) / "vendors").rglob("INSTALL.md"))
+        self.assertTrue(guides)
+        with tempfile.TemporaryDirectory() as dist:
+            build.build_dist(SRC, dist)
+            for guide in guides:
+                text = guide.read_text(encoding="utf-8")
+                # A listed skill name is a UI label. Other single-word code
+                # spans name files or folders, apart from client destinations,
+                # slash commands and the Codex invocation.
+                text = text.replace("`%s` is listed" % NAME, "")
+                paths = re.findall(r"`([^`\s]+)`", text)
+                paths += re.findall(r"\]\(([^)\s]+)\)", text)
+                for path in paths:
+                    if path.startswith(("~/", "%USERPROFILE%", "/", "$", "https://", "http://")):
+                        continue
+                    if re.match(r"^\.[\w-]+/skills/", path):
+                        continue
+                    base = dist if path.endswith(".zip") else guide.parent
+                    with self.subTest(guide=guide, path=path):
+                        self.assertTrue(_exists_with_exact_case(base, path.rstrip("/")))
 
     def test_skill_folders_are_identical_copies_of_the_source(self):
         source = self._tree(SKILL)

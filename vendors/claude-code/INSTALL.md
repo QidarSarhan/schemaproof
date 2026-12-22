@@ -4,7 +4,7 @@
 Status: Run the build check for package layout. For client discovery, follow the steps below in a fresh session and invoke the skill.
 
 1. Plugin (recommended): `/plugin marketplace add QidarSarhan/schemaproof` then `/plugin install schemaproof@schemaproof`.
-2. Or skill only: copy `skill/schemaproof` to `.claude/skills/schemaproof` (project) or `~/.claude/skills/schemaproof` (all projects).
+2. For the skill alone, copy `./skill/schemaproof` from this directory to `.claude/skills/schemaproof` (project) or `~/.claude/skills/schemaproof` (all projects).
 3. Windows user folder: `%USERPROFILE%\.claude\skills\schemaproof`.
 4. Run `/skills` and check that `schemaproof` is listed.
 

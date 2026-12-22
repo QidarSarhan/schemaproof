@@ -5,6 +5,6 @@ Status: Run the build check for package layout. For client discovery, follow the
 
 1. Copy `schemaproof` to `.agents/skills/schemaproof` (project) or `~/.agents/skills/schemaproof` (all projects).
 2. Windows user folder: `%USERPROFILE%\.agents\skills\schemaproof`.
-3. Restart Codex, then type `$schemaproof` or describe the task. `agents/openai.yaml` supplies the display name and policy.
+3. Restart Codex, then type `$schemaproof` or describe the task. `schemaproof/agents/openai.yaml` supplies the display name and policy.
 
 Scripts need Python 3.8+ (standard library only). Windows: `py -3 -I`; macOS/Linux: `python3 -I`.

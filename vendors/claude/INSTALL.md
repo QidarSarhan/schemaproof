@@ -3,7 +3,7 @@
 
 Status: Run the build check for package layout. For client discovery, follow the steps below in a fresh session and invoke the skill.
 
-1. Zip the `schemaproof` folder so that `schemaproof/SKILL.md` is inside the zip (or use `dist/schemaproof-skill.zip` from a release).
+1. Zip the `schemaproof` folder so that `schemaproof/SKILL.md` is inside the zip. Alternatively, download `schemaproof-skill.zip` from a release.
 2. Claude.ai: Settings > Capabilities > Skills > Upload skill, and choose the zip.
 3. Ask for the task; Claude loads the skill when the request matches its description.
 
