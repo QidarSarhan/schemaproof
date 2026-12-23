@@ -16,17 +16,17 @@
 
 ![SchemaProof animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Trace API changes to client code
 
-![Problem, gap, solution, value: SchemaProof](docs/story.svg)
+![Trace API changes to client code: SchemaProof](docs/story.svg)
 
 **The problem.** An API change that looks harmless in review can crash an installed mobile app whose users have not updated.
 
-**The gap.** In the OpenAPI diff documentation we reviewed, we found no Dart or TypeScript client-line tracing. A separate agent skill links C# contracts to TS/JS consumers from source.
+**Context.** A spec diff shows which fields changed. To assess the impact, you also need to find where clients use those fields.
 
-**The solution.** schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.
+**How it works.** schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.
 
-**The value:**
+**Results:**
 
 - **Breaks found before release.** Removed response fields, type changes and narrowed request enums show up in review.
 - **Client lines named.** Dart and TypeScript files and line numbers, ready to read.
@@ -104,7 +104,7 @@ Expect the rule explanation, including this fix text from `docs/demo/schemaproof
 
 > Fix: Ship both field names until clients have migrated.
 
-## Launch information
+## Package details
 
 See [limits](skills/schemaproof/references/limits.md) for rule coverage and severity.
 
@@ -165,6 +165,6 @@ python -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.jso
 
 Replace the sample paths with your own to compare another contract. Add `--format markdown` for a pull request comment, `--fail-on warn` to be stricter, or `--ignore SS-11` to skip a rule you accept.
 
-## Where it is going
+## Supported formats and languages
 
-The engine is built so more contract formats and client languages can be added later (GraphQL, Kotlin, Swift). Version one stays focused on OpenAPI 3.x, Dart and TypeScript so it can be right before it is wide.
+SchemaProof compares OpenAPI 3.x specifications and looks for text matches in Dart, TypeScript and JavaScript. GraphQL contracts and Kotlin or Swift clients are outside its scope.

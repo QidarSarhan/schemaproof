@@ -79,7 +79,7 @@ Expect the rule explanation, including this fix text from `docs/demo/schemaproof
 
 > Fix: Ship both field names until clients have migrated.
 
-## Launch information
+## Package details
 
 See [limits](skills/schemaproof/references/limits.md) for rule coverage and severity.
 
@@ -116,6 +116,6 @@ python -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.jso
 
 Replace the sample paths with your own to compare another contract. Add `--format markdown` for a pull request comment, `--fail-on warn` to be stricter, or `--ignore SS-11` to skip a rule you accept.
 
-## Where it is going
+## Supported formats and languages
 
-The engine is built so more contract formats and client languages can be added later (GraphQL, Kotlin, Swift). Version one stays focused on OpenAPI 3.x, Dart and TypeScript so it can be right before it is wide.
+SchemaProof compares OpenAPI 3.x specifications and looks for text matches in Dart, TypeScript and JavaScript. GraphQL contracts and Kotlin or Swift clients are outside its scope.

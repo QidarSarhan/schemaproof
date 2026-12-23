@@ -1,4 +1,4 @@
-"""Guard the source claims addressed by the independent review."""
+"""Check the documented scope of the API and client checks."""
 import copy
 import io
 import json

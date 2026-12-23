@@ -79,7 +79,7 @@ python -I skills/schemaproof/scripts/schemaproof.py explain SS-09
 
 > Fix: Ship both field names until clients have migrated.
 
-## معلومات الإطلاق
+## معلومات الحزمة
 
 راجع [الحدود](skills/schemaproof/references/limits.md) لمعرفة تغطية القواعد ودرجات شدّة القواعد.
 
@@ -95,7 +95,7 @@ python -I skills/schemaproof/scripts/schemaproof.py explain SS-09
 
 **مصدر التثبيت** · [QidarSarhan/schemaproof](https://github.com/QidarSarhan/schemaproof/releases).
 
-## مقارنة صادقة
+## مقارنة الأدوات
 
 يجمع SchemaProof بين فحص ينفذه وكيل البرمجة ومطابقات نصية للحقول المتغيرة في عملاء Dart وTypeScript/JavaScript. تغطيته المحدودة للمواصفات لا تغني عن التحقق الكامل من OpenAPI أو مراجعة التوافق الدلالي.
 
@@ -116,6 +116,6 @@ python -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.jso
 
 استبدل مسارات المثال بمسارات ملفاتك لمقارنة عقد آخر. أضف `--format markdown` لتعليق على pull request، و`--fail-on warn` لصرامة أكبر، و`--ignore SS-11` لتجاهل قاعدة قبلتها.
 
-## إلى أين نتجه
+## الصيغ واللغات المدعومة
 
-المحرك مبني ليضيف لاحقًا صيغ عقود ولغات عملاء أخرى (GraphQL وKotlin وSwift). الإصدار الأول يركّز على OpenAPI 3.x وDart وTypeScript ليكون صحيحًا قبل أن يكون واسعًا.
+يقارن SchemaProof مواصفات OpenAPI 3.x ويبحث عن تطابقات نصية في شيفرة Dart وTypeScript وJavaScript. ولا يشمل الفحص عقود GraphQL أو شيفرة العملاء المكتوبة بلغة Kotlin أو Swift.

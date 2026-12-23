@@ -1,4 +1,4 @@
-"""Evidence FR-21: unsupported comparisons must be visible, not verdicts."""
+"""Unsupported comparisons must produce visible warnings without a compatibility verdict."""
 import copy
 import unittest
 

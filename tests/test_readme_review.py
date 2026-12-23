@@ -1,4 +1,4 @@
-"""Regression checks for the SchemaProof README review (render source, not stale outputs)."""
+"""Check both README translations rendered from their source templates."""
 import os
 import re
 import sys
@@ -41,7 +41,7 @@ class ReadmeReviewTest(unittest.TestCase):
 
     def test_launch_kit_uses_current_repository(self):
         kit = build.gen_launch_md(self.src)
-        self.assertIn("These drafts link to `%s`." % self.src["product"]["repo"], kit)
+        self.assertIn("Public repository: `%s`" % self.src["product"]["repo"], kit)
         self.assertNotIn("Use after the repository is public", kit)
         self.assertNotIn("with the real repository", kit)
 
@@ -96,8 +96,8 @@ class ReadmeReviewTest(unittest.TestCase):
             self.assertIn(fix, page)
 
     def test_value_precedes_status_under_launch(self):
-        for lang, heading, status in (("en", "## Launch information", "See [limits]"),
-                                      ("ar", "## معلومات الإطلاق", "راجع [الحدود]")):
+        for lang, heading, status in (("en", "## Package details", "See [limits]"),
+                                      ("ar", "## معلومات الحزمة", "راجع [الحدود]")):
             page = self.pages[lang]
             self.assertTrue(page.split("\n\n")[1].startswith("**"))
             self.assertGreater(page.index(status), page.index(heading))

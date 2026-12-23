@@ -334,7 +334,7 @@ def rules_of(old, new, ignore=()):
 
 
 class ReviewRegressions(unittest.TestCase):
-    """Cases found by independent review and confirmed by running them."""
+    """Regression cases for specification comparisons and client tracing."""
 
     def test_allof_branches_combine_enum_constraints(self):
         old = {'allOf': [{'properties': {'x': {'enum': ['a', 'b']}}}, {'properties': {'x': {'type': 'string'}}}]}

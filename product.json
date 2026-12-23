@@ -65,7 +65,7 @@
     },
     "story":  {
                   "problem":  "An API change that looks harmless in review can crash an installed mobile app whose users have not updated.",
-                  "gap":  "In the OpenAPI diff documentation we reviewed, we found no Dart or TypeScript client-line tracing. A separate agent skill links C# contracts to TS/JS consumers from source.",
+                  "gap":  "A spec diff shows which fields changed. To assess the impact, you also need to find where clients use those fields.",
                   "solution":  "schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.",
                   "value":  [
                                 {
@@ -85,7 +85,7 @@
               },
     "story_ar":  {
                      "problem":  "تغيير في الـ API يبدو بسيطًا وقت المراجعة قد يُسقط تطبيق جوال مثبّتًا لم يحدّثه مستخدموه بعد.",
-                     "gap":  "لم نجد في وثائق أدوات مقارنة OpenAPI التي راجعناها ما يشير إلى تتبّع أسطر شيفرة العملاء بلُغتَي Dart وTypeScript. وتوجد مهارة أخرى للوكيل تربط عقود C# بالشيفرة التي تستخدمها بلُغتَي TS/JS، اعتمادًا على الشيفرة المصدرية.",
+                     "gap":  "توضح مقارنة المواصفات الحقول التي تغيّرت. ولتقدير أثر التغيير، تحتاج أيضًا إلى معرفة مواضع استخدام تلك الحقول في شيفرة العميل.",
                      "solution":  "يوفر schemaproof لوكيلك سكربتًا واحدًا يعتمد على المكتبة القياسية ويضم 13 قاعدة، ويستخدم المطابقة النصية لتحديد أسطر شيفرة العميل التي قد تتأثر.",
                      "value":  [
                                    {

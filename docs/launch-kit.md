@@ -1,24 +1,24 @@
-# Launch kit (generated)
+# Example posts
 
-These drafts link to `QidarSarhan/schemaproof`. Every number below comes from `product.json`.
+Public repository: `QidarSarhan/schemaproof`
 
-## One-line tagline
+## Short description
 
 Breaking-change check for OpenAPI specs and their clients
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: SchemaProof - Breaking-change check for OpenAPI specs and their clients
 
-## X / short post (under 280 characters)
+## Short post
 
 SchemaProof: Breaking-change check for OpenAPI specs and their clients Open source, Apache-2.0. github.com/QidarSarhan/schemaproof
 
-## LinkedIn post (English)
+## English overview
 
 An API change that looks harmless in review can crash an installed mobile app whose users have not updated.
 
-In the OpenAPI diff documentation we reviewed, we found no Dart or TypeScript client-line tracing. A separate agent skill links C# contracts to TS/JS consumers from source.
+A spec diff shows which fields changed. To assess the impact, you also need to find where clients use those fields.
 
 SchemaProof: schemaproof gives your agent 1 standard-library script with 13 rules and text matches for potentially affected client lines.
 
@@ -26,11 +26,11 @@ Facts: 1 standard-library script; 13 rules (9 error, 2 warn, 2 info); 0 runtime 
 
 github.com/QidarSarhan/schemaproof
 
-## منشور بالعربية
+## نبذة بالعربية
 
 تغيير في الـ API يبدو بسيطًا وقت المراجعة قد يُسقط تطبيق جوال مثبّتًا لم يحدّثه مستخدموه بعد.
 
-لم نجد في وثائق أدوات مقارنة OpenAPI التي راجعناها ما يشير إلى تتبّع أسطر شيفرة العملاء بلُغتَي Dart وTypeScript. وتوجد مهارة أخرى للوكيل تربط عقود C# بالشيفرة التي تستخدمها بلُغتَي TS/JS، اعتمادًا على الشيفرة المصدرية.
+توضح مقارنة المواصفات الحقول التي تغيّرت. ولتقدير أثر التغيير، تحتاج أيضًا إلى معرفة مواضع استخدام تلك الحقول في شيفرة العميل.
 
 يوفر schemaproof لوكيلك سكربتًا واحدًا يعتمد على المكتبة القياسية ويضم 13 قاعدة، ويستخدم المطابقة النصية لتحديد أسطر شيفرة العميل التي قد تتأثر.
 
@@ -38,14 +38,12 @@ github.com/QidarSarhan/schemaproof
 
 github.com/QidarSarhan/schemaproof
 
-## Talking points
+## What you can check
 
 - **Breaks found before release**: Removed response fields, type changes and narrowed request enums show up in review.
 - **Client lines named**: Dart and TypeScript files and line numbers, ready to read.
 - **Optional additions are reported as info**: Optional additions are info only, and unsure matches are marked as possible.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/schemaproof/SKILL.md)

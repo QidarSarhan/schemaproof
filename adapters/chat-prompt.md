@@ -24,11 +24,17 @@ Not covered: GraphQL, gRPC, AsyncAPI, OpenAPI 2 (Swagger), runtime behavior, and
 
 ## Workflow
 
-1. **Get both specs** as files: the released version (for example from `git show main:openapi.yaml > old.yaml`) and the changed one.
-2. **Run the diff**, with the client folders when there are any:
-   `python3 -I scripts/schemaproof.py diff old.yaml new.yaml --client app/lib web/src`
-   On Windows use `py -3 -I` (or `python -I` when the `py` launcher is missing).
-3. **Read each finding.** Errors flag potential breaks for a client that follows the old contract; known false positives need review (see references/limits.md) (including a response field that may now be missing or null); warnings, such as a changed union or an unresolved reference, need a human decision; info lists additions and deprecations. `python3 -I scripts/schemaproof.py explain SS-09` gives the reasoning for a rule.
+Stay in the user's project directory and give the full path of `scripts/schemaproof.py`, so that relative paths point at the user's files. For example, if this file is `/opt/skills/schemaproof/SKILL.md`, compare `old.yaml` and `new.yaml` with:
+
+```sh
+python3 -I /opt/skills/schemaproof/scripts/schemaproof.py diff old.yaml new.yaml --client app/lib web/src
+```
+
+Use the real location of this file instead of `/opt/skills`. On Windows, replace `python3 -I` with `py -3 -I` and keep the rest.
+
+1. **Get both specs** as files, the released version and the changed one.
+2. **Run the diff** with the client folders when available.
+3. **Read each finding.** Errors flag potential breaks for a client that follows the old contract; known false positives need review (see references/limits.md) (including a response field that may now be missing or null); warnings, such as a changed union or an unresolved reference, need a human decision; info lists additions and deprecations. `python3 -I /opt/skills/schemaproof/scripts/schemaproof.py explain SS-09` gives the reasoning for a rule.
 4. **Read the client lines.** `[CRITICAL]` means the last class or interface declaration looks like the model; this heuristic can include lines outside that declaration. `[POSSIBLE]` means only the field name matched, so open the file and check. Neither is proof; this is text matching, not a compiler.
 5. **Roll out safely**, using `references/patterns.md`: ship the new field beside the old one, version the endpoint, deprecate before removing, accept old enum values.
 6. **Waive nothing silently.** Use `--ignore SS-NN` for a rule you decided to accept, and say why in the pull request.
@@ -58,10 +64,10 @@ Exit code 0 means no finding at or above `--fail-on` (default: errors only), 1 m
 
 ## Example
 
-From the repository root, compare the sample OpenAPI schemas and check client references.
+With the repository samples under `examples/` in your project, compare the schemas and check client references.
 
 ```sh
-python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client
+python3 -I /opt/skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client
 ```
 
 Recorded output excerpt.
