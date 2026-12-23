@@ -342,7 +342,7 @@ VENDORS = [
                "Copilot CLI: run `copilot skill list` and check that `{name}` is listed."]},
     {"dir": "skills-cli", "title": "skills CLI (skills.sh)", "layout": "none", "status": "tested",
      "steps": ["`npx skills add {repo} --skill {name}` installs the skill into whichever agents the CLI detects on your machine.",
-               "There is nothing to copy from this folder; it exists so every tool has one place to look."],
+               "The CLI downloads the skill directly. You do not need to copy files from this folder."],
      "note": "Run the command from the project where you want to use the skill."},
     {"dir": "antigravity", "title": "Google Antigravity (IDE, app, CLI)", "layout": "skill", "status": "docs",
      "steps": ["Copy `{name}` to `.agents/skills/{name}` in your workspace (the older `.agent/skills/` still works).",
@@ -615,7 +615,7 @@ def gen_social_svg(src):
     return o + "</svg>\n"
 
 
-# ---------------------------------------------------------------- story, animation, SEO, launch kit
+# ---------------------------------------------------------------- diagrams, repository description and example posts
 
 def seo_topics(src):
     out = []
@@ -882,7 +882,7 @@ def gen_install_block(src, lang="en"):
     lines += ["| %s | %s |" % r for r in rows]
     lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. " % (n, n, n)]
     if not repo_is_real(src):
-        lines += ["", "> Replace `%s` with the published repository once it exists." % repo]
+        lines += ["", "> Use the GitHub owner and repository name in place of `%s` when installing from a fork." % repo]
     if lang == "ar":
         lines += ["", "</div>"]
     lines += ["", "### تخطيط Agent Plugins 1.0" if lang == "ar" else "### Agent Plugins 1.0 layout", ""]
