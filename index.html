@@ -444,8 +444,8 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
   [CRITICAL] src/order.ts:4  property declaration order_id
   [CRITICAL] src/order.ts:8  member access .order_id
   Fix: Ship both field names until clients have migrated.<span class="summary">schemaproof: 5 breaking, 0 warnings, 0 info</span></code></pre>
-   <details><summary>View demo command and full recorded output</summary>
-     <pre class="transcript" dir="ltr" lang="en"><code>$ python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client</code></pre>
+   <details><summary>View demo command and full recorded output</summary><p>Run from the repository root.</p>
+     <pre class="transcript" dir="ltr" lang="en"><code>python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client</code></pre>
      <pre class="output" dir="ltr" lang="en"><code>ERROR SS-01 DELETE /orders/{id}
   operation
   Operation removed.
@@ -497,7 +497,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
 <section id="agents">
   <h2>Agent adapters</h2>
   <div class="section-body">
-  <p class="intro">The vendor instructions for these tools were checked locally against vendor documentation. Live installation and discovery are unverified.</p>
+  <p class="intro">The build checks the package layout for these tools. Live installation and discovery are unverified.</p>
   <ul class="chips"><li><bdi>Claude Code</bdi></li><li><bdi>OpenAI Codex</bdi></li><li><bdi>Gemini CLI</bdi></li><li><bdi>OpenCode</bdi></li><li><bdi>GitHub Copilot</bdi></li><li><bdi>skills CLI</bdi></li></ul>
   <p class="note">Google Antigravity and Claude.ai also have vendor instructions. Their workflows are untested.</p>
   </div>
@@ -505,7 +505,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
 <section id="install">
   <h2>Install</h2>
   <div class="section-body">
-  <p class="intro">Follow the README steps for your agent. The repository owner is still the <code dir="ltr">QidarSarhan</code> placeholder.</p>
+  <p class="intro">Follow the README steps for your agent. The repository is <code dir="ltr">QidarSarhan/schemaproof</code>.</p>
   <div class="tabs" role="tablist" aria-label="Agent adapters">
     <button type="button" role="tab" id="install-tab-0" aria-controls="install-panel-0" aria-selected="true" tabindex="0">Claude Code</button>
     <button type="button" role="tab" id="install-tab-1" aria-controls="install-panel-1" aria-selected="false" tabindex="-1">Codex</button>
@@ -524,7 +524,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
   <div class="pane" role="tabpanel" id="install-panel-3" aria-labelledby="install-tab-3" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.opencode/skills/</code>.</p></div>
   <div class="pane" role="tabpanel" id="install-panel-4" aria-labelledby="install-tab-4" tabindex="0" hidden><p>Extract the skill archive into <code dir="ltr">.github/skills/</code> or <code dir="ltr">~/.copilot/skills/</code>.</p></div>
   <div class="pane" role="tabpanel" id="install-panel-5" aria-labelledby="install-tab-5" tabindex="0" hidden><p>Copy the skill into <code dir="ltr">.agents/skills/schemaproof/</code> or <code dir="ltr">~/.gemini/config/skills/schemaproof/</code>.</p></div>
-  <div class="pane" role="tabpanel" id="install-panel-6" aria-labelledby="install-tab-6" tabindex="0" hidden><p>Run the README command after the repository owner is resolved.</p>
+  <div class="pane" role="tabpanel" id="install-panel-6" aria-labelledby="install-tab-6" tabindex="0" hidden><p>Run the following command in your terminal.</p>
     <p>Install with skills CLI</p><pre class="command" dir="ltr"><code>npx skills add QidarSarhan/schemaproof</code></pre></div>
   <div class="pane" role="tabpanel" id="install-panel-7" aria-labelledby="install-tab-7" tabindex="0" hidden><p>Upload <code dir="ltr">schemaproof-skill.zip</code> as a custom skill.</p></div>
   <p class="note">For copy-based installs, use the README’s bundled skill archive or the named folder as instructed.</p>
@@ -534,9 +534,9 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
   <h2>Evidence</h2>
   <div class="section-body">
   <div class="tiles">
-    <article class="tile"><span class="status" lang="en" dir="ltr">DOCUMENTED</span><h3>Recorded fixture run</h3><p>The bundled orders demo reports 5 breaking changes, 0 warnings and 0 info findings. The repository defines 144 test methods.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">DOCUMENTED</span><h3>Recorded fixture run</h3><p>The bundled orders demo reports 5 breaking changes, 0 warnings and 0 info findings. The repository defines 154 test methods.</p></article>
     <article class="tile"><span class="status" lang="en" dir="ltr">PARTIAL</span><h3>Client trace coverage</h3><p><bdi>[CRITICAL]</bdi> uses the last class or interface declaration as a clue. <bdi>[POSSIBLE]</bdi> means the field name alone matched.</p></article>
-    <article class="tile"><span class="status" lang="en" dir="ltr">UNVERIFIED</span><h3>Live installs</h3><p>Local vendor documentation checks are complete for the listed tools. Live registry installs and discovery remain unverified.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">UNVERIFIED</span><h3>Live installs</h3><p>Each tool has a setup guide. Live registry installs and discovery remain unverified.</p></article>
   </div>
   </div>
 </section>

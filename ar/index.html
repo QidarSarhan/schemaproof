@@ -435,8 +435,8 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
   [CRITICAL] src/order.ts:4  property declaration order_id
   [CRITICAL] src/order.ts:8  member access .order_id
   Fix: Ship both field names until clients have migrated.<span class="summary">schemaproof: 5 breaking, 0 warnings, 0 info</span></code></pre>
-   <details><summary>عرض أمر التجربة والمخرجات المسجّلة كاملةً</summary>
-     <pre class="transcript" dir="ltr" lang="en"><code>$ python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client</code></pre>
+   <details><summary>عرض أمر التجربة والمخرجات المسجّلة كاملةً</summary><p>شغّل الأمر من المجلد الرئيسي للمستودع.</p>
+     <pre class="transcript" dir="ltr" lang="en"><code>python3 -I skills/schemaproof/scripts/schemaproof.py diff examples/v1/openapi.json examples/v2/openapi.json --client examples/client</code></pre>
      <pre class="output" dir="ltr" lang="en"><code>ERROR SS-01 DELETE /orders/{id}
   operation
   Operation removed.
@@ -488,7 +488,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
 <section id="agents">
   <h2>محوّلات الوكلاء</h2>
   <div class="section-body">
-  <p class="intro">راجعنا تعليمات هذه الأدوات محليًا مقابل وثائق مزوّديها. لم يُتحقّق من التثبيت الفعلي أو اكتشاف المهارة.</p>
+  <p class="intro">تتحقّق عملية البناء من بنية الحزم الخاصة بهذه الأدوات. لم يُتحقّق من التثبيت الفعلي أو اكتشاف المهارة.</p>
   <ul class="chips"><li><bdi>Claude Code</bdi></li><li><bdi>OpenAI Codex</bdi></li><li><bdi>Gemini CLI</bdi></li><li><bdi>OpenCode</bdi></li><li><bdi>GitHub Copilot</bdi></li><li><bdi>skills CLI</bdi></li></ul>
   <p class="note">تتوفر أيضًا تعليمات من المزوّدَين لـ Google Antigravity وClaude.ai. لم نختبر سير العمل على أيٍّ منهما.</p>
   </div>
@@ -496,7 +496,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
 <section id="install">
   <h2>التثبيت</h2>
   <div class="section-body">
-  <p class="intro">اتّبع خطوات الإعداد الموثّقة لوكيلك. تتطلب أوامر السجل مستودعًا منشورًا. لم يُتحقق من التثبيت الفعلي أو اكتشاف المهارة.</p>
+  <p class="intro">اتّبع خطوات الإعداد الموثّقة لوكيلك. استخدم المستودع QidarSarhan/schemaproof. لم يُتحقق من التثبيت الفعلي أو اكتشاف المهارة.</p>
   <div class="tabs" role="tablist" aria-label="محوّلات الوكلاء">
     <button type="button" role="tab" id="install-tab-0" aria-controls="install-panel-0" aria-selected="true" tabindex="0">Claude Code</button>
     <button type="button" role="tab" id="install-tab-1" aria-controls="install-panel-1" aria-selected="false" tabindex="-1">Codex</button>
@@ -515,7 +515,7 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
   <div class="pane" role="tabpanel" id="install-panel-3" aria-labelledby="install-tab-3" tabindex="0" hidden><p>فكّ ضغط أرشيف المهارة في <code dir="ltr">.opencode/skills/</code>.</p></div>
   <div class="pane" role="tabpanel" id="install-panel-4" aria-labelledby="install-tab-4" tabindex="0" hidden><p>فكّ ضغط أرشيف المهارة في <code dir="ltr">.github/skills/</code> أو <code dir="ltr">~/.copilot/skills/</code>.</p></div>
   <div class="pane" role="tabpanel" id="install-panel-5" aria-labelledby="install-tab-5" tabindex="0" hidden><p>انسخ المهارة إلى <code dir="ltr">.agents/skills/schemaproof/</code> أو <code dir="ltr">~/.gemini/config/skills/schemaproof/</code>.</p></div>
-  <div class="pane" role="tabpanel" id="install-panel-6" aria-labelledby="install-tab-6" tabindex="0" hidden><p>اتّبع تعليمات skills CLI في README بعد النشر.</p>
+  <div class="pane" role="tabpanel" id="install-panel-6" aria-labelledby="install-tab-6" tabindex="0" hidden><p>شغّل الأمر التالي في الطرفية.</p>
     <p>التثبيت باستخدام skills CLI</p><pre class="command" dir="ltr"><code>npx skills add QidarSarhan/schemaproof</code></pre></div>
   <div class="pane" role="tabpanel" id="install-panel-7" aria-labelledby="install-tab-7" tabindex="0" hidden><p>ارفع ملف <code dir="ltr">schemaproof-skill.zip</code> كمهارة مخصّصة.</p></div>
   <p class="note">عند التثبيت بالنسخ، استخدم أرشيف المهارة أو المجلد المحدد وفقًا لتعليمات README.</p>
@@ -525,9 +525,9 @@ schemaproof: 5 breaking, 0 warnings, 0 info</code></pre>
   <h2>الأدلة</h2>
   <div class="section-body">
   <div class="tiles">
-    <article class="tile"><span class="status" lang="en" dir="ltr">DOCUMENTED</span><h3>تشغيل المثال المرفق</h3><p>سجّل مثال الطلبات 5 تغييرات كاسرة ولم يسجّل أي تحذيرات أو ملاحظات معلوماتية. ويضمّ المشروع 144 طريقة اختبار في حزمة الاختبارات.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">DOCUMENTED</span><h3>تشغيل المثال المرفق</h3><p>سجّل مثال الطلبات 5 تغييرات كاسرة ولم يسجّل أي تحذيرات أو ملاحظات معلوماتية. وتضمّ حزمة الاختبارات 154 دالة اختبار.</p></article>
     <article class="tile"><span class="status" lang="en" dir="ltr">PARTIAL</span><h3>حدود تتبّع شيفرة العميل</h3><p>تستند علامة <bdi>[CRITICAL]</bdi> إلى آخر تعريف لفئة أو واجهة. وتشير <bdi>[POSSIBLE]</bdi> إلى تطابق اسم الحقل وحده.</p></article>
-    <article class="tile"><span class="status" lang="en" dir="ltr">UNVERIFIED</span><h3>التثبيت الفعلي</h3><p>رُوجعت وثائق المزوّدين محليًا للأدوات المذكورة. ما زال التثبيت من السجلات واكتشاف المهارة غير مؤكدين.</p></article>
+    <article class="tile"><span class="status" lang="en" dir="ltr">UNVERIFIED</span><h3>التثبيت الفعلي</h3><p>لكل أداة دليل إعداد خاص بها. ما زال التثبيت من السجلات واكتشاف المهارة غير مؤكدين.</p></article>
   </div>
   </div>
 </section>
